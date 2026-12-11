@@ -1924,6 +1924,13 @@
     //    tile opened earlier at Muiz's order and now closed again
     //    at his later order, restoring the original hedge there.
     grid[9][10] = 1;
+    // 4. Open the exact red-circled hedge tile below Sari (7,4).
+    //    Screenshot alignment: START is (1,1), Tika greets stone 3
+    //    at (9,10) from (9,9), and the lantern dead end is (9,5);
+    //    the red circle sits two tiles left of that lantern and
+    //    one row above it, on the hedge between path (7,3) above
+    //    and path (7,5) below. That is (7,4).
+    grid[4][7] = 0;
   }
   // Trap routes, the maze way: this is a tree maze, so every side
   // branch off the single true route is a convincing path that ends
