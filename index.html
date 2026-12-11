@@ -1,0 +1,3768 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Family Guard — AI Scam Detection Maze (poidh base/1586)</title>
+  <meta name="description" content="Family Guard: a one-day maze game protecting your family from digital and AI scams, with 15 question stones and real voice-cloning audio. Built for poidh bounty base/1586." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://muiz270899.github.io/family-guard-jebakan/" />
+  <link rel="canonical" href="https://muiz270899.github.io/family-guard-jebakan/" />
+  <meta property="og:title" content="Family Guard — AI Scam Detection Maze Game" />
+  <meta property="og:description" content="Walk the village maze from morning to night, touch 15 question stones, inspect the evidence, and protect your family from fake package scams, AI voice cloning, and deepfakes. Built for poidh bounty base/1586." />
+  <meta property="og:image" content="https://muiz270899.github.io/family-guard-jebakan/og-image.png?v=family2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Family Guard — AI Scam Detection Game for poidh bounty base/1586" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Family Guard — AI Scam Detection Maze Game" />
+  <meta name="twitter:description" content="Walk the village maze from morning to night, touch 15 question stones, inspect the evidence, and protect your family from AI voice cloning, deepfakes, and fake package scams. Built for poidh bounty base/1586." />
+  <meta name="twitter:image" content="https://muiz270899.github.io/family-guard-jebakan/og-image.png?v=family2" />
+  <meta name="theme-color" content="#14532d" />
+  <meta name="google" content="notranslate" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Family Guard" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <style>
+        :root {
+          --bg: #F4F7FA;
+          --card: #FFFFFF;
+          --ink: #0F172A;
+          --muted: #475569;
+          --blue: #1D4ED8;
+          --blue-soft: #EFF6FF;
+          --green: #059669;
+          --green-soft: #ECFDF5;
+          --red: #E11D48;
+          --red-soft: #FFF1F2;
+          --amber: #D97706;
+          --amber-soft: #FFFBEB;
+          --line: #CBD5E1;
+          --shadow: 0 18px 45px rgba(15, 23, 42, .12);
+          --radius: 24px;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: auto; }
+        body {
+          margin: 0;
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+          background:
+            radial-gradient(circle at top left, rgba(29,78,216,.14), transparent 34rem),
+            radial-gradient(circle at top right, rgba(5,150,105,.14), transparent 30rem),
+            var(--bg);
+          color: var(--ink);
+          line-height: 1.55;
+        }
+        button, a { font: inherit; }
+        button { cursor: pointer; }
+        button:focus-visible, a:focus-visible {
+          outline: 4px solid rgba(29,78,216,.45);
+          outline-offset: 3px;
+        }
+        .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px 36px; }
+        .topbar {
+          display: flex; align-items: flex-start; justify-content: space-between;
+          gap: 16px; margin-bottom: 18px;
+        }
+        .brand { display: flex; gap: 14px; align-items: center; min-width: 0; }
+        .shield {
+          width: 58px; height: 58px; flex: 0 0 auto; display: grid; place-items: center;
+          border-radius: 18px; color: #fff; font-size: 32px;
+          background: linear-gradient(145deg, var(--blue), var(--green));
+          box-shadow: var(--shadow);
+        }
+        .brand h1 {
+          margin: 0; font-size: clamp(30px, 5vw, 50px);
+          line-height: 1.02; letter-spacing: -.04em;
+        }
+        .brand p { margin: 5px 0 0; color: var(--muted); font-size: 17px; font-weight: 650; }
+        .controls { display: flex; gap: 8px; flex: 0 0 auto; }
+        .control-btn {
+          min-height: 48px; border: 2px solid var(--line); background: #fff;
+          border-radius: 999px; padding: 8px 15px; font-weight: 900; color: var(--ink);
+          box-shadow: 0 8px 20px rgba(15,23,42,.08);
+        }
+        .control-btn[aria-pressed="true"] {
+          background: var(--blue); border-color: var(--blue); color: #fff;
+        }
+        .panel {
+          background: rgba(255,255,255,.96); border: 1px solid #E2E8F0;
+          border-radius: var(--radius); box-shadow: var(--shadow);
+          padding: clamp(20px, 4vw, 34px);
+        }
+        .hero {
+          display: grid; grid-template-columns: 1.05fr .95fr;
+          gap: 20px; align-items: start; margin-bottom: 20px;
+        }
+        .eyebrow {
+          display: inline-flex; align-items: center; gap: 8px;
+          background: var(--green-soft); color: #065F46; border: 1px solid #A7F3D0;
+          border-radius: 999px; padding: 7px 13px; font-weight: 900; font-size: 15px;
+        }
+        .hero h2 {
+          font-size: clamp(36px, 6vw, 64px); line-height: .98;
+          letter-spacing: -.055em; margin: 18px 0 14px;
+        }
+        .lead { font-size: clamp(19px, 2.6vw, 24px); color: #334155; margin: 0 0 22px; }
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0; }
+        .step { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 18px; padding: 16px; }
+        .step-num {
+          width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+          background: var(--blue); color: #fff; font-weight: 950; margin-bottom: 10px;
+        }
+        .step strong { display: block; font-size: 19px; margin-bottom: 4px; }
+        .step span { color: var(--muted); font-size: 16px; }
+        .primary-btn {
+          width: 100%; min-height: 64px; border: 0; border-radius: 18px;
+          background: linear-gradient(135deg, var(--blue), #1E40AF); color: #fff;
+          font-size: 23px; font-weight: 950; padding: 16px 22px;
+          box-shadow: 0 14px 28px rgba(29,78,216,.28);
+        }
+        .family-card {
+          align-self: start;
+          background: linear-gradient(160deg, #EFF6FF, #ECFDF5 58%, #FFFBEB);
+          padding: 22px;
+        }
+        .family-art { width: 100%; height: auto; display: block; }
+        .family-list { display: grid; gap: 9px; margin-top: 14px; }
+        .person {
+          display: flex; gap: 12px; align-items: center;
+          background: rgba(255,255,255,.86); border: 1px solid #E2E8F0;
+          border-radius: 16px; padding: 10px 13px;
+        }
+        .avatar {
+          width: 46px; height: 46px; flex: 0 0 auto; border-radius: 50%;
+          display: grid; place-items: center; font-size: 25px;
+          background: #fff; border: 2px solid #E2E8F0;
+        }
+        .person strong { font-size: 18px; }
+        .person span { display: block; color: var(--muted); font-size: 15px; }
+        .status {
+          display: grid; grid-template-columns: 1fr 1fr 1.45fr;
+          gap: 12px; margin-bottom: 16px;
+        }
+        .stat {
+          background: #fff; border: 1px solid #E2E8F0; border-radius: 18px;
+          padding: 14px 16px; box-shadow: 0 8px 22px rgba(15,23,42,.07);
+        }
+        .stat small {
+          display: block; color: var(--muted); font-weight: 900;
+          text-transform: uppercase; letter-spacing: .06em; font-size: 13px;
+        }
+        .stat strong { font-size: 26px; }
+        .meter {
+          height: 18px; background: #E2E8F0; border: 1px solid var(--line);
+          border-radius: 999px; overflow: hidden; margin-top: 8px;
+        }
+        .meter-fill {
+          height: 100%; width: 70%; border-radius: 999px;
+          background: linear-gradient(90deg, var(--amber), var(--green));
+          transition: width .45s ease;
+        }
+        .hidden { display: none !important; }
+        .round-head {
+          display: flex; justify-content: space-between; gap: 16px;
+          align-items: flex-start; margin-bottom: 16px;
+        }
+        .phase {
+          display: inline-block; background: var(--amber-soft); color: #92400E;
+          border: 1px solid #FDE68A; border-radius: 999px;
+          padding: 6px 13px; font-weight: 950;
+        }
+        .round-head h2 {
+          font-size: clamp(29px, 4.5vw, 43px); line-height: 1.08;
+          margin: 10px 0 6px; letter-spacing: -.035em;
+        }
+        .recipient { font-size: 19px; color: #334155; margin: 0; }
+        .dots { display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; padding-top: 9px; }
+        .dot {
+          width: 16px; height: 16px; border-radius: 50%;
+          background: #E2E8F0; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line);
+        }
+        .dot.done { background: var(--green); }
+        .dot.current { background: var(--blue); transform: scale(1.28); }
+        .play-grid {
+          display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(300px, .98fr);
+          gap: 18px; align-items: start;
+        }
+        .phone {
+          width: 100%; max-width: 520px; margin: 0 auto;
+          background: #0F172A; border-radius: 36px; padding: 12px;
+          box-shadow: 0 24px 50px rgba(15,23,42,.30);
+        }
+        .screen {
+          position: relative; overflow: hidden; border-radius: 28px;
+          background: #F8FAFC; min-height: 560px; display: flex; flex-direction: column;
+        }
+        .appbar {
+          position: relative; display: flex; align-items: center; gap: 12px;
+          padding: 15px 58px 15px 16px; color: #fff; background: #075E54;
+        }
+        .appbar.call { background: #172554; }
+        .appbar.bank { background: #1D4ED8; }
+        .appbar.qr { background: #7C2D12; }
+        .appbar.video { background: #312E81; }
+        .appbar .avatar { width: 46px; height: 46px; font-size: 24px; }
+        .appbar strong { display: block; font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; }
+        .appbar span { opacity: .9; font-size: 15px; }
+        .chat {
+          position: relative; flex: 1; display: grid; align-content: start; gap: 14px;
+          padding: 18px;
+          background:
+            linear-gradient(rgba(248,250,252,.95), rgba(248,250,252,.95)),
+            repeating-linear-gradient(45deg, #E2E8F0 0 1px, transparent 1px 18px);
+        }
+        .evidence-wrap { position: relative; }
+        .bubble, .file-card, .link-card, .qr-card, .voice-card, .video-card {
+          position: relative; border-radius: 20px; padding: 16px 58px 16px 16px;
+          font-size: 19px; box-shadow: 0 8px 20px rgba(15,23,42,.07);
+        }
+        .bubble { background: #fff; border: 1px solid #E2E8F0; border-radius: 20px 20px 20px 6px; }
+        .bubble .time { display: block; text-align: right; color: #64748B; font-size: 13px; margin-top: 8px; }
+        .chat .evidence-wrap.waiting { display: none; }
+        .typing-caret {
+          display: inline-block; width: 2px; height: 1em; margin-left: 2px;
+          vertical-align: -0.12em; background: currentColor; border-radius: 1px;
+          animation: caretBlink 0.9s steps(1) infinite;
+        }
+        @keyframes caretBlink { 0%, 62% { opacity: .8; } 63%, 100% { opacity: 0; } }
+        .file-card, .link-card, .qr-card, .voice-card, .video-card {
+          background: #fff; border: 2px dashed #CBD5E1;
+        }
+        .file-card strong, .link-card strong {
+          display: block; font-size: 20px; overflow-wrap: anywhere; word-break: break-word;
+        }
+        .danger-text { color: var(--red); font-weight: 950; }
+        .qr {
+          width: 188px; height: 188px; margin: 8px auto; padding: 12px;
+          display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px;
+          background: #fff; border: 2px solid #0F172A; border-radius: 14px;
+        }
+        .qr i { background: #0F172A; border-radius: 2px; }
+        .qr i.off { background: #fff; }
+        .wave { display: flex; align-items: center; gap: 4px; height: 76px; margin: 12px 0; overflow: hidden; }
+        .wave i {
+          display: block; width: 7px; flex: 0 0 auto; border-radius: 99px;
+          background: var(--blue); animation: wavePulse 1s ease-in-out infinite alternate;
+        }
+        .wave i:nth-child(3n) { height: 58px; }
+        .wave i:nth-child(3n+1) { height: 34px; }
+        .wave i:nth-child(3n+2) { height: 72px; }
+        @keyframes wavePulse { from { transform: scaleY(.55); } to { transform: scaleY(1); } }
+        .video-stage {
+          position: relative; overflow: hidden; border-radius: 20px;
+          background: #1E293B; line-height: 0;
+        }
+        .video-stage svg { display: block; width: 100%; height: auto; }
+        .live-badge {
+          position: absolute; top: 12px; left: 12px; z-index: 3;
+          background: var(--red); color: #fff; border-radius: 999px;
+          padding: 6px 12px; font-weight: 950; font-size: 15px;
+        }
+        .hotspot {
+          position: absolute; z-index: 6; top: 8px; right: 8px;
+          width: 52px; height: 52px; min-width: 52px; min-height: 52px;
+          border-radius: 999px; border: 3px solid #fff;
+          background: rgba(29,78,216,.96); color: #fff;
+          font-size: 25px; font-weight: 950; line-height: 1;
+          display: grid; place-items: center;
+          box-shadow: 0 10px 24px rgba(15,23,42,.30);
+        }
+        .hotspot.checked { background: var(--green); }
+        .hotspot:disabled { opacity: .92; cursor: default; }
+        .side { display: grid; gap: 14px; }
+        .instruction {
+          background: var(--amber-soft); border: 1px solid #FDE68A;
+          border-radius: 18px; padding: 16px 18px; font-size: 19px; font-weight: 750;
+        }
+        .evidence-list { display: grid; gap: 10px; }
+        .evidence-btn {
+          min-height: 64px; width: 100%; text-align: left;
+          display: flex; align-items: center; gap: 12px;
+          border: 2px solid #E2E8F0; background: #fff; border-radius: 18px;
+          padding: 14px 16px; font-size: 19px; font-weight: 850;
+        }
+        .evidence-btn.checked { border-color: #6EE7B7; background: var(--green-soft); }
+        .evidence-note {
+          display: none; background: #F8FAFC; border: 1px solid #E2E8F0;
+          border-left: 8px solid var(--blue); border-radius: 16px;
+          padding: 15px 16px; font-size: 18px;
+        }
+        .evidence-note.show { display: block; }
+        .decisions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .decision {
+          min-height: 82px; border-radius: 20px; border: 3px solid transparent;
+          color: #fff; font-size: 23px; font-weight: 950; padding: 14px;
+          box-shadow: 0 14px 28px rgba(15,23,42,.16);
+        }
+        .decision.safe { background: var(--green); }
+        .decision.scam { background: var(--red); }
+        .decision:disabled {
+          background: #CBD5E1; color: #475569; cursor: not-allowed; box-shadow: none;
+        }
+        .lock-note { margin: 0; text-align: center; color: var(--muted); font-weight: 850; font-size: 17px; }
+        .decision-summary {
+          display: flex; align-items: center; gap: 12px;
+          border-radius: 18px; padding: 16px 18px; font-size: 19px;
+          font-weight: 900; line-height: 1.45; border: 2px solid #E2E8F0;
+          background: #F8FAFC; color: #334155;
+        }
+        .decision-summary.correct { border-color: #34D399; background: #D1FAE5; color: #064E3B; }
+        .decision-summary.wrong { border-color: #FDA4AF; background: var(--red-soft); color: #881337; }
+        .decision-summary .summary-arrow { margin-left: auto; font-size: 24px; flex: 0 0 auto; }
+        .feedback {
+          display: none; border-radius: 22px; padding: 20px;
+          border: 2px solid #E2E8F0; background: #fff;
+        }
+        .feedback.show { display: block; }
+        .feedback.correct { border-color: #6EE7B7; background: var(--green-soft); }
+        .feedback.wrong { border-color: #FDA4AF; background: var(--red-soft); }
+        .feedback h3 { font-size: 29px; margin: 0 0 8px; }
+        .feedback p, .feedback li { font-size: 19px; }
+        .retry-note {
+          display: none; margin: 16px 0 0; padding: 16px 18px; border-radius: 16px;
+          background: #fff7ed; border: 2px solid #fdba74; color: #7c2d12;
+          font-size: 20px !important; font-weight: 850; line-height: 1.45;
+        }
+        .retry-note.show { display: block; }
+        .reaction {
+          background: rgba(255,255,255,.82); border-radius: 16px;
+          padding: 14px 16px; font-size: 20px; font-weight: 800;
+        }
+        .result { text-align: center; }
+        .trophy { font-size: 76px; line-height: 1; }
+        .result h2 { font-size: clamp(36px, 6vw, 58px); margin: 10px 0; letter-spacing: -.04em; }
+        .rank { font-size: clamp(25px, 4vw, 36px); font-weight: 950; color: var(--blue); }
+        .score-big { font-size: clamp(54px, 10vw, 92px); font-weight: 1000; letter-spacing: -.06em; line-height: 1; margin: 16px 0; }
+        .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0; }
+        .share-box {
+          background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 18px;
+          padding: 16px; text-align: left; font-size: 18px; white-space: pre-wrap;
+          overflow-wrap: anywhere; word-break: break-word; max-width: 100%;
+        }
+        #scoreCanvas {
+          width: 100%; max-width: 640px; height: auto; margin-top: 18px;
+          border: 1px solid #E2E8F0; border-radius: 18px; background: #fff;
+        }
+        .result-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+        .share-status { min-height: 28px; margin: 12px 0 0; color: #14532d; font-size: 17px; font-weight: 800; }
+        .secondary-btn {
+          min-height: 60px; border-radius: 16px; border: 2px solid var(--blue);
+          background: #fff; color: #1E40AF; font-size: 20px; font-weight: 950;
+          padding: 13px 16px; display: grid; place-items: center; text-decoration: none;
+        }
+        footer {
+          margin-top: 22px; background: #0F172A; color: #E2E8F0; border-radius: 22px;
+          padding: 22px; display: flex; justify-content: space-between;
+          gap: 18px; align-items: center; flex-wrap: wrap;
+        }
+        footer p { margin: 0; font-size: 17px; }
+        footer a { color: #fff; font-weight: 950; overflow-wrap: anywhere; }
+        @media (max-width: 860px) {
+          .hero, .play-grid { grid-template-columns: 1fr; }
+          .steps { grid-template-columns: 1fr; }
+          .status { grid-template-columns: 1fr 1fr; }
+          .status .stat:last-child { grid-column: 1 / -1; }
+          .screen { min-height: 520px; }
+        }
+        @media (max-width: 430px) {
+          .wrap { padding: 12px 10px 26px; }
+          .brand h1 { font-size: 30px; }
+          .brand p { font-size: 15px; }
+          .shield { width: 48px; height: 48px; font-size: 26px; }
+          .controls { flex-direction: column; }
+          .control-btn { min-height: 44px; padding: 6px 12px; }
+          .panel { padding: 20px 15px; }
+          .decisions, .result-actions, .result-grid { grid-template-columns: 1fr; }
+          .bubble, .file-card, .link-card, .qr-card, .voice-card, .video-card { font-size: 18px; }
+          .screen { min-height: 500px; }
+          .round-head { display: block; }
+          .dots { justify-content: flex-start; margin-top: 12px; }
+          .chat { padding: 14px; }
+          .appbar { padding-right: 58px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after {
+            animation-duration: .001ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: .001ms !important;
+          }
+        }
+      
+        .step-track { display: flex; gap: 8px; flex-wrap: wrap; }
+        .step-chip {
+          border: 2px solid #E2E8F0; background: #fff; color: var(--muted);
+          border-radius: 999px; padding: 7px 14px; font-weight: 900; font-size: 15px;
+        }
+        .step-chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+        .step-chip.done { background: var(--green-soft); border-color: #6EE7B7; color: #065F46; }
+        .response-box {
+          display: none; border-radius: 22px; padding: 20px;
+          border: 2px solid #BFDBFE; background: var(--blue-soft);
+        }
+        .response-box.show { display: block; }
+        .response-box h3 { font-size: 25px; margin: 0 0 6px; }
+        .response-box p { font-size: 18px; margin: 0 0 14px; color: #334155; }
+        .response-list { display: grid; gap: 10px; }
+        .response-btn {
+          min-height: 64px; width: 100%; text-align: left;
+          border: 2px solid #E2E8F0; background: #fff; border-radius: 18px;
+          padding: 14px 16px; font-size: 19px; font-weight: 800; color: var(--ink);
+        }
+        .response-btn.correct { border-color: #6EE7B7; background: var(--green-soft); }
+        .response-btn.wrong { border-color: #FDA4AF; background: var(--red-soft); }
+        .response-btn:disabled { cursor: default; opacity: .92; }
+        .audio-card audio { width: 100%; margin: 10px 0 6px; min-height: 52px; }
+        .transcript {
+          background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px;
+          padding: 12px 14px; font-size: 17px; color: #334155; margin-top: 8px;
+        }
+        .transcript strong { display: block; margin-bottom: 4px; color: var(--ink); }
+        .tip-box {
+          background: var(--amber-soft); border: 1px solid #FDE68A; border-radius: 16px;
+          padding: 14px 16px; font-size: 18px; font-weight: 750; margin-top: 12px;
+        }
+        .keyboard-hint { margin: 0; text-align: center; color: var(--muted); font-size: 15px; font-weight: 700; }
+        @media (max-width: 860px) { .keyboard-hint { display: none; } }
+  </style>
+  <style>
+    html, body { height: 100%; }
+    body { margin: 0; overflow: hidden; background: #14532d; }
+    /* A game, not a document: a long press must not select text or
+       raise the phone Copy/Search menu over the direction pad. This
+       covers the maze, the top bar, the pad, and the question panel.
+       Ordinary taps, map dragging, panel scrolling, and sound still work. */
+    html, body, body * {
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body { touch-action: manipulation; }
+    button, a { touch-action: manipulation; }
+    .overlay, .overlay .card { touch-action: pan-y; }
+    img, canvas { -webkit-user-drag: none; }
+    #mazeCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; touch-action: none; cursor: grab; }
+    #mazeCanvas.dragging { cursor: grabbing; }
+    .hud {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 8px 10px; pointer-events: none;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .hud .pill {
+      pointer-events: auto; background: rgba(255,255,255,.94); color: #0f172a;
+      border-radius: 999px; padding: 7px 14px; font-weight: 850; font-size: clamp(14px, 1.6vw, 19px);
+      box-shadow: 0 6px 18px rgba(0,0,0,.25); display: inline-flex; align-items: center; gap: 7px;
+      min-height: 40px;
+    }
+    .hud .pill .meter { width: clamp(52px, 8vw, 110px); }
+    .hud .pill.score-pill { background: #fff7d6; border: 3px solid #f59e0b; }
+    #pendingScore { display: none; background: #f59e0b; color: #fff; border-radius: 999px;
+      padding: 3px 12px; font-weight: 950; white-space: nowrap; }
+    #pendingScore.show { display: inline-block; }
+    .pending-banner { display: none; background: linear-gradient(135deg,#fef3c7,#fde68a);
+      border: 3px solid #f59e0b; color: #78350f; border-radius: 18px;
+      padding: 14px 18px; margin: 0 0 14px; font-size: clamp(20px,2.6vw,28px);
+      font-weight: 950; line-height: 1.3; text-align: center; }
+    .pending-banner.show { display: block; }
+    .hud .spacer { flex: 1; }
+    .hud .control-btn { pointer-events: auto; min-width: 52px; min-height: 52px; font-size: 17px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+    #objectiveBar {
+      position: fixed; left: 16px; bottom: 18px; z-index: 20;
+      background: rgba(15,23,42,.88); color: #fff; border-radius: 999px;
+      padding: 12px 20px; font-weight: 800; font-size: clamp(16px, 1.8vw, 20px);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      box-shadow: 0 10px 26px rgba(0,0,0,.35); text-align: left; max-width: min(320px, 32vw);
+      pointer-events: none; opacity: 1; visibility: visible;
+      transition: opacity .6s ease, visibility 0s linear 0s;
+    }
+    /* The opening objective ribbon shows only once at the start of
+       each game, then fades away for the rest of that game. */
+    #objectiveBar.objective-hidden {
+      opacity: 0; visibility: hidden;
+      transition: opacity .6s ease, visibility 0s linear .6s;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #objectiveBar, #objectiveBar.objective-hidden { transition: none; }
+    }
+    .dpad {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: max(18px, env(safe-area-inset-bottom)); z-index: 21;
+      display: grid; grid-template-columns: repeat(3, clamp(104px, 13vw, 132px));
+      grid-template-rows: repeat(3, clamp(104px, 13vw, 132px)); gap: 8px;
+      font-family: system-ui, sans-serif;
+    }
+    .dpad button {
+      border: 2px solid rgba(255,255,255,.65); border-radius: 26px; background: rgba(255,255,255,.48); color: #14532d;
+      font-size: clamp(36px, 4.4vw, 46px); font-weight: 900; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,.20); touch-action: none; user-select: none; -webkit-user-select: none;
+      text-shadow: 0 1px 0 rgba(255,255,255,.75);
+      min-width: 104px; min-height: 104px;
+    }
+    .dpad button:active, .dpad button.held { background: rgba(187,247,208,.82); }
+    .dpad .up { grid-area: 1 / 2; } .dpad .left { grid-area: 2 / 1; }
+    .dpad .right { grid-area: 2 / 3; } .dpad .down { grid-area: 3 / 2; }
+    .overlay {
+      position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center;
+      padding: 78px 14px 14px; background: rgba(6, 24, 14, .45); overflow-y: auto;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .overlay.hidden { display: none !important; }
+    .overlay .card {
+      background: #fff; color: #0f172a; border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.4);
+      width: min(96vw, 880px); max-height: calc(100dvh - 28px); overflow-y: auto; padding: clamp(18px, 3vw, 36px);
+      margin: auto;
+    }
+    .overlay .card.wide { width: min(97vw, 1080px); }
+    /* Three-layer question panel: the head stays fixed, the body
+       scrolls, and the action buttons stick to the foot of the
+       scrolling body so they are never cut off on a phone. */
+    #eventScreen .card { display: flex; flex-direction: column; overflow: hidden; }
+    #eventScreen .event-head { flex: 0 0 auto; }
+    #eventScreen .play-grid {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto;
+      overscroll-behavior: contain; padding-bottom: 6px;
+      scroll-padding-bottom: 128px;
+    }
+    #eventScreen .decisions, #eventScreen .decision-summary {
+      position: sticky; bottom: 0; z-index: 5;
+      background: #fff; padding-top: 8px; padding-bottom: 4px;
+    }
+    /* Safe and Scam stay side by side in the sticky foot, even on a
+       narrow phone, so the foot stays short and never covers the
+       clue buttons above it. */
+    #eventScreen .decisions { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 640px) {
+      #eventScreen .decision { min-height: 64px; font-size: 21px; padding: 10px; }
+    }
+    .overlay h2 { font-size: clamp(30px, 4.5vw, 48px); margin: 8px 0; line-height: 1.12; }
+    .overlay .lead { font-size: clamp(17px, 2vw, 21px); color: #334155; }
+    .event-head { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+    .event-head h2 { font-size: clamp(26px, 3.6vw, 40px); }
+    .recipient { color: #475569; font-size: clamp(16px, 1.9vw, 20px); margin: 2px 0 0; }
+    .phase { display: inline-block; background: #ecfdf5; color: #065f46; font-weight: 900; border-radius: 999px; padding: 5px 14px; font-size: clamp(14px,1.6vw,17px); }
+    .dots { display: flex; gap: 5px; flex-wrap: wrap; max-width: 220px; }
+    .dots .dot { width: 13px; height: 13px; border-radius: 50%; background: #cbd5e1; }
+    .dots .dot.done { background: #059669; } .dots .dot.current { background: #f59e0b; box-shadow: 0 0 0 3px #fde68a; }
+    .step-track { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 10px; }
+    .step-chip { border-radius: 999px; padding: 7px 14px; font-weight: 850; background: #f1f5f9; color: #64748b; font-size: clamp(14px,1.7vw,18px); }
+    .step-chip.active { background: #1d4ed8; color: #fff; }
+    .step-chip.done { background: #059669; color: #fff; }
+    .overlay .primary-btn, .overlay .secondary-btn { min-height: 56px; font-size: clamp(17px, 2vw, 21px); }
+    .overlay .decision, .overlay .evidence-btn, .overlay .response-btn { min-height: 56px; }
+    .footer-note { text-align: center; margin-top: 16px; color: #475569; font-size: 16px; }
+    .family-row { text-align: center; font-weight: 900; font-size: clamp(14px, 2vw, 20px);
+      white-space: nowrap; color: #14532d; background: #ecfdf5; border: 2px solid #a7f3d0;
+      border-radius: 999px; padding: 8px 6px; margin: 14px 0 12px; }
+    .footer-note a { color: #1d4ed8; font-weight: 800; }
+    #skipBtn {
+      pointer-events: auto; border: 0; cursor: pointer;
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
+      border-radius: 999px; padding: 10px 18px; font-weight: 950;
+      font-size: clamp(15px, 1.8vw, 19px); min-height: 52px;
+      box-shadow: 0 8px 22px rgba(217,119,6,.45);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    #skipBtn:active { filter: brightness(.94); }
+    #skipBtn.hidden { display: none !important; }
+    /* Elderly-friendly event panel: large type and touch targets */
+    .overlay .evidence-btn { font-size: 20px; min-height: 74px; padding: 18px 20px; line-height: 1.4; }
+    .overlay .evidence-list { gap: 14px; }
+    .overlay .evidence-note { font-size: 19px; padding: 17px 18px; line-height: 1.5; }
+    .overlay .instruction { font-size: 20px; padding: 18px 20px; line-height: 1.45; }
+    .overlay .decisions { gap: 16px; }
+    .overlay .decision { font-size: 26px; min-height: 94px; padding: 18px; }
+    .overlay .lock-note { font-size: 18px; }
+    .overlay .response-box h3 { font-size: 27px; }
+    .overlay .response-box p { font-size: 19px; }
+    .overlay .response-list { gap: 14px; }
+    .overlay .response-btn { font-size: 20px; min-height: 78px; padding: 18px 20px; line-height: 1.4; }
+    .overlay .bubble, .overlay .file-card, .overlay .link-card,
+    .overlay .qr-card, .overlay .voice-card, .overlay .video-card { font-size: 20px; line-height: 1.45; }
+    .overlay .feedback p, .overlay .feedback li { font-size: 20px; line-height: 1.5; }
+    .overlay .reaction { font-size: 21px; }
+    .overlay .tip-box { font-size: 19px; }
+    .sender-face {
+      position: relative; flex: 0 0 auto; width: 86px; height: 86px;
+      border-radius: 26px; display: grid; place-items: center;
+      font-size: 52px; line-height: 1;
+      box-shadow: 0 12px 26px rgba(15,23,42,.25);
+      border: 3px solid rgba(255,255,255,.85);
+    }
+    .sender-face.morning { background: linear-gradient(145deg, #fde68a, #f59e0b); }
+    .sender-face.midday { background: linear-gradient(145deg, #fdba74, #ea580c); }
+    .sender-face.night { background: linear-gradient(145deg, #6366f1, #1e1b4b); }
+    .sender-face .mood {
+      position: absolute; right: -10px; bottom: -10px; width: 40px; height: 40px;
+      border-radius: 50%; background: #fff; display: grid; place-items: center;
+      font-size: 23px; box-shadow: 0 6px 16px rgba(15,23,42,.3);
+    }
+    .event-head-left { display: flex; gap: 16px; align-items: flex-start; min-width: 0; }
+    #copyBtn.copied-ok { background: #059669; border-color: #059669; color: #fff; }
+    @media (max-width: 640px) {
+      .overlay { padding-top: 96px; }
+      .overlay .card { max-height: calc(100dvh - 110px); }
+      .sender-face { width: 68px; height: 68px; font-size: 42px; border-radius: 20px; }
+      .dpad {
+        left: 50%; bottom: max(12px, env(safe-area-inset-bottom));
+        grid-template-columns: repeat(3, 64px);
+        grid-template-rows: repeat(3, 64px); gap: 6px;
+      }
+      .dpad button {
+        min-width: 64px; min-height: 64px; border-radius: 20px; font-size: 28px;
+      }
+      /* Ordinary phone screen: a compact two-line top bar with small
+         sound controls at the right of the second row, so Sari, the
+         family home, and the first stone stay visible. */
+      .hud { gap: 4px; padding: 6px 5px 0; }
+      .hud .pill.hide-small { display: none; }
+      .hud .pill { padding: 2px 7px; font-size: 12px; min-height: 28px; gap: 4px; white-space: nowrap; }
+      .hud .pill .meter { width: 24px; }
+      #skipBtn { padding: 6px 13px; font-size: 14px; min-height: 38px; }
+      .hud .control-btn {
+        min-width: 38px; min-height: 38px; width: 38px; height: 38px;
+        padding: 0; font-size: 13px; border-radius: 50%;
+      }
+      #objectiveBar {
+        left: 50%; transform: translateX(-50%); bottom: 222px;
+        width: max-content; max-width: 88vw; text-align: center;
+        padding: 6px 14px; font-size: 13px; line-height: 1.35; border-radius: 999px;
+      }
+    }
+
+    /* Genspark fixes: saved progress, touch targets, compact start, desktop */
+    .desktop-hint { display:none; margin:12px 0 0; text-align:center; color:#475569; font-weight:800; font-size:16px; }
+    body.no-touch-desktop .dpad { display:none !important; }
+    body.no-touch-desktop .desktop-hint { display:block; }
+    body.no-touch-desktop .keyboard-hint { display:block !important; }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    button:focus-visible, a:focus-visible { outline:4px solid #f59e0b; outline-offset:3px; }
+    .footer-note a { display:inline-flex; align-items:center; min-height:48px; padding:4px 8px; }
+    @media (max-width: 640px) {
+      .overlay { padding:100px 10px 10px; align-items:flex-start; }
+      .overlay .card { max-height:calc(100dvh - 110px); padding:14px 15px; }
+      #startScreen .eyebrow { font-size:11.5px; padding:4px 9px; white-space:nowrap; }
+      #startScreen h2 { font-size:25px; margin:8px 0 6px; }
+      #startScreen .lead { font-size:13.5px; line-height:1.38; margin-bottom:10px;
+        display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+      #startScreen .steps { grid-template-columns:1fr; gap:7px; margin:10px 0; }
+      #startScreen .step { padding:6px 11px; display:flex; gap:10px; align-items:flex-start; }
+      #startScreen .step-num { width:26px; height:26px; flex:0 0 auto; margin:0; font-size:14px; }
+      #startScreen .step strong { font-size:14px; line-height:1.25; }
+      #startScreen .step span { font-size:12.5px; line-height:1.25; }
+      #startScreen .footer-note { margin-top:10px; font-size:14px; }
+      #startScreen .primary-btn { min-height:56px; font-size:20px; }
+      .save-actions { grid-template-columns:1fr; }
+      .hud { gap:5px; padding:6px 6px 0; }
+      .hud .pill { min-height:32px; }
+      #skipBtn { min-height:48px; padding:8px 14px; }
+      .hud .control-btn { min-width:48px; min-height:48px; width:48px; height:48px; font-size:14px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="mazeCanvas" role="img" aria-label="Family Guard maze"></canvas>
+
+  <div class="hud" id="hud">
+    <span class="pill hide-small">🛡️ <span id="hudTitle">Family Guard</span></span>
+    <span class="pill hide-small" id="phasePill">🌅 Morning • Easy</span>
+    <span class="pill score-pill"><span id="scoreLabel">Score</span>: <strong id="scoreValue">0</strong><span id="pendingScore" aria-live="polite"></span></span>
+    <span class="pill">❤️ <span id="trustValue">70%</span><span class="meter" aria-hidden="true"><span class="meter-fill" id="trustFill" style="display:block;height:100%"></span></span></span>
+    <span class="pill">🪨 <span id="doneLabel">Stones</span>: <strong id="doneValue">0 / 15</strong></span>
+    <button id="skipBtn" type="button">⚡ Skip to Event</button>
+    <span class="spacer"></span>
+    <button class="control-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound on">🔊</button>
+  </div>
+
+  <div id="objectiveBar" class="objective-hidden">…</div>
+  <p class="sr-only" id="srStatus" aria-live="polite"></p>
+
+  <div class="dpad" id="dpad" aria-label="Direction buttons">
+    <button type="button" class="up" data-dir="up" aria-label="Up">▲</button>
+    <button type="button" class="left" data-dir="left" aria-label="Left">◀</button>
+    <button type="button" class="right" data-dir="right" aria-label="Right">▶</button>
+    <button type="button" class="down" data-dir="down" aria-label="Down">▼</button>
+  </div>
+
+  <section class="overlay" id="startScreen" aria-live="polite">
+    <div class="card">
+      <span class="eyebrow" id="eyebrowText">🌿 Longer maze with dead-end paths • 15 question stones • 8–12 minutes</span>
+      <h2 id="heroTitle">Help Sari save her family</h2>
+      <p class="lead" id="heroLead"></p>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div><strong id="step1Title"></strong><span id="step1Text"></span></div></div>
+        <div class="step"><div class="step-num">2</div><div><strong id="step2Title"></strong><span id="step2Text"></span></div></div>
+        <div class="step"><div class="step-num">3</div><div><strong id="step3Title"></strong><span id="step3Text"></span></div></div>
+      </div>
+      <p class="family-row" aria-label="The family">👵 Sari &nbsp;·&nbsp; 👴 Rama &nbsp;·&nbsp; 👩 Tika &nbsp;·&nbsp; 👨 Budi</p>
+      <button class="primary-btn" id="startBtn" type="button">Start Walking</button>
+      <p class="desktop-hint" id="desktopHint"></p>
+      <p class="footer-note"><span id="footerText"></span><br /><a href="https://poidh.xyz/base/bounty/1586" target="_blank" rel="noopener">poidh.xyz/base/bounty/1586</a></p>
+    </div>
+  </section>
+
+  <section class="overlay hidden" id="eventScreen" aria-live="polite">
+    <div class="card wide">
+      <div class="event-head">
+        <div class="event-head-left">
+          <div class="sender-face morning" id="senderFace" aria-hidden="true"><span id="senderFaceIcon">💬</span><span class="mood" id="senderMood">💬</span></div>
+          <div>
+          <span class="phase" id="phaseLabel">Morning • Easy</span>
+          <span class="phase owner-badge" id="ownerBadge">Sari's phone</span>
+          <h2 id="roundTitle"></h2>
+          <p class="recipient" id="recipientText"></p>
+          </div>
+        </div>
+        <div class="dots" id="progressDots" aria-label="Progress"></div>
+      </div>
+      <div class="play-grid">
+        <div class="phone" aria-label="Simulated phone">
+          <div class="screen">
+            <div class="appbar" id="appbar"></div>
+            <div class="chat" id="chatArea"></div>
+          </div>
+        </div>
+        <div class="side">
+          <div class="step-track" id="stepTrack"></div>
+          <div class="instruction" id="instructionText"></div>
+          <div class="evidence-list" id="evidenceList"></div>
+          <div class="evidence-note" id="evidenceNote" aria-live="polite"></div>
+          <div class="decisions" id="decisionsBox">
+            <button class="decision safe" id="safeBtn" type="button" disabled>🛡️ Safe</button>
+            <button class="decision scam" id="scamBtn" type="button" disabled>🚨 Scam</button>
+          </div>
+          <div class="decision-summary hidden" id="decisionSummary" role="status"></div>
+          <p class="lock-note" id="lockNote"></p>
+          <p class="keyboard-hint" id="keyboardHint"></p>
+          <div class="response-box" id="responseBox">
+            <div class="pending-banner" id="pendingBanner" aria-live="polite"></div>
+            <h3 id="responseTitle"></h3>
+            <p id="responseLead"></p>
+            <div class="response-list" id="responseList"></div>
+          </div>
+          <div class="feedback" id="feedbackBox">
+            <h3 id="feedbackTitle"></h3>
+            <p class="reaction" id="reactionText"></p>
+            <p id="feedbackScore"></p>
+            <ul id="lessonList"></ul>
+            <div class="tip-box" id="tipBox"></div>
+            <p class="retry-note" id="retryNote"></p>
+            <button class="primary-btn" id="nextBtn" type="button" style="margin-top:16px">Keep Walking</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="overlay hidden" id="resultScreen" aria-live="polite">
+    <div class="card">
+      <div class="trophy" aria-hidden="true">🏆</div>
+      <h2 id="resultTitle">Day complete!</h2>
+      <div class="rank" id="rankText"></div>
+      <div class="score-big"><span id="finalScore">0</span><span style="font-size:.38em;color:#475569;letter-spacing:0;margin-left:10px">/ 4500</span></div>
+      <p class="lead" id="resultLead"></p>
+      <div class="result-grid">
+        <div class="stat"><small id="correctLabel">First-try correct decisions</small><strong id="correctValue">0 / 15</strong></div>
+        <div class="stat"><small id="evidenceLabel">Clues checked</small><strong id="evidenceValue">0 / 45</strong></div>
+        <div class="stat"><small id="finalTrustLabel">Final trust</small><strong id="finalTrustValue">70%</strong></div>
+      </div>
+      <div class="share-box" id="shareText"></div>
+      <canvas id="scoreCanvas" width="1200" height="630" aria-label="Score card preview"></canvas>
+      <div class="result-actions">
+        <button class="primary-btn" id="nativeShareBtn" type="button">Share Score Card</button>
+        <button class="secondary-btn" id="downloadBtn" type="button">Download Score Card</button>
+        <button class="secondary-btn" id="copyBtn" type="button">📋 Copy Score Text</button>
+        <a class="secondary-btn" id="shareLink" href="#" target="_blank" rel="noopener">𝕏 Share Score</a>
+        <button class="primary-btn" id="againBtn" type="button">Play Again</button>
+      </div>
+      <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+      <p class="footer-note"><span id="footerText2"></span><br /><a href="https://poidh.xyz/base/bounty/1586" target="_blank" rel="noopener">poidh.xyz/base/bounty/1586</a></p>
+    </div>
+  </section>
+
+<script>
+(function () {
+  "use strict";
+  var BOUNTY_URL = "https://poidh.xyz/base/bounty/1586";
+  var SITE_URL = "https://muiz270899.github.io/family-guard-jebakan/";
+  var currentShareText = "";
+  var currentShareUrl = SITE_URL;
+  var MAX_SCORE = 4500;
+  var TOTAL_ROUNDS = 15;
+  var lang = "en"; // English only; there is no language option.
+  var soundOn = true;
+  var audioCtx = null;
+  var playCount = 0;
+  var order = [];
+  var roundIndex = 0;
+  var score = 0;
+  var trust = 70;
+  var correctCount = 0;
+  var evidenceTotal = 0;
+  var checked = {};
+  var checkedCount = 0;
+  var answered = false;
+  var responseChosen = -1;
+  var lastDecisionCorrect = false;
+  var lastDecisionChoseScam = null;
+  var lastResponseCorrect = false;
+  var lastPerfect = false;
+  var decisionAttempts = 0;
+  var responseAttempts = 0;
+  var feedbackMode = ""; // "" | decisionWrong | responseWrong | complete
+  var roundScoreParts = [];
+  var roundScoreTotal = 0;
+  var roundZero = false; // first attempt wrong: this round pays exactly zero
+  var pendingRoundZero = false;
+  var pendingRoundAttempted = false;
+  var pendingResume = null; // explicit mid-round state restored on continue
+  // Separate tap guards per step: after the panel changes, the next
+  // step's buttons ignore taps briefly, because they appear exactly
+  // where the finger just tapped. Evidence taps are never guarded.
+  var decisionGuardUntil = 0, responseGuardUntil = 0, primaryGuardUntil = 0;
+  var lastDecisionTap = null; // {x,y} of the decision tap, for double-tap guard
+  function armDecisionGuard(ms) { decisionGuardUntil = performance.now() + ms; }
+  function armResponseGuard(ms) { responseGuardUntil = performance.now() + ms; }
+  function armPrimaryGuard(ms) { primaryGuardUntil = performance.now() + ms; }
+  var trustHitZero = false;
+  var lastEvidenceIndex = -1;
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Typing effect for the sender's message text on the event panel.
+  var TYPING_RATE = 26; // characters per second
+  var typingKey = "";
+  var typingFulls = [];
+  var typingShown = 0;
+  var typingTotal = 0;
+  var typingTimer = null;
+  var typingLastTick = 0;
+  var typingPauseUntil = 0;
+
+      function $(id) { return document.getElementById(id); }
+
+      var UI = {
+        
+        en: {
+          title: "Family Guard",
+          subtitle: "One day protecting loved ones from digital scams",
+          eyebrow: "🏠 Safe simulation • 15 rounds • 6–10 minutes",
+          heroTitle: "Help Sari save her family",
+          heroLead: "From morning to night, messages, calls, voices, and videos arrive on your family's phones. Inspect the evidence, decide calmly, choose the right response, and keep their trust.",
+          step1Title: "Inspect evidence 🔎",
+          step1Text: "Tap at least 2 of the 3 evidence points on the phone screen.",
+          step2Title: "Decide",
+          step2Text: "Choose Safe or Scam. Only a correct first attempt earns this round's points.",
+          step3Title: "Respond wisely ❤️",
+          step3Text: "Choose the safest action. A wrong first attempt makes this round score zero, then the question repeats until correct.",
+          start: "Start Today",
+          round: "Round",
+          score: "Score",
+          doneLabel: "Stones",
+          trust: "Family trust",
+          instruction: "🔎 Step 1: tap the ? markers on the phone screen or the evidence buttons. Check at least 2 clues before deciding.",
+          instructionDecide: "⚖️ Step 2: you have enough evidence. Decide: Safe or Scam?",
+          instructionRespond: "❤️ Step 3: choose the safest response for your family.",
+          stepChips: ["1 • Inspect", "2 • Decide", "3 • Respond"],
+          safe: "🛡️ Safe",
+          scam: "🚨 Scam",
+          decisionSummary: function (choseScam, wrong) {
+            return wrong
+              ? "⚠️ Wrong decision: " + (choseScam ? "Scam" : "Safe") + " — the question is asked again."
+              : "✅ Correct decision: " + (choseScam ? "Scam" : "Safe") + ". Now choose the safest response below.";
+          },
+          locked: function (n) { return "🔒 Check at least 2 clues to unlock your decision (" + n + "/2)"; },
+          unlocked: "✅ Decision unlocked. Check the third clue for the full bonus, or decide now.",
+          evidence: function (n) { return "Clue " + n; },
+          responseTitle: "What is the safest response?",
+          pendingScore: function (n) { return "+" + n + " awaiting response"; },
+          pendingBanner: function (n, now, after) { return "✅ Correct decision! +" + n + " points awaiting your response. Score " + now + " becomes " + after; },
+          responseLead: function (held, totalNow, totalAfter) {
+            return "Choose the right response on the first attempt so the points are paid in full. Score " + totalNow + " becomes " + totalAfter + ".";
+          },
+          responseLeadZero: function (totalNow) {
+            return "This round already scores zero because the first attempt was wrong, and the score above stays " + totalNow +
+              ". Still choose the right response so the stone opens and the journey continues.";
+          },
+          correct: "✅ Correct decision!",
+          wrong: "⚠️ Wrong decision",
+          responseCorrect: "Right response",
+          responseWrong: "Less safe response",
+          tryAgain: "🔁 Try Again",
+          retryDecisionNote: "🪨 This stone has not opened yet. Read the explanation above, then the same question is asked again until you get it right. The clues you already checked stay open.",
+          retryResponseNote: "🪨 Your decision was right, but this stone has not opened yet because the response was not safe enough. Read the explanation above, then the response choices are asked again until you pick the right one.",
+          scoreLine: function (parts, total, totalNow) {
+            if (total === 0) return "0 points this round because the first attempt was wrong. Total score stays " + totalNow + ".";
+            return parts.join(" • ") + " = +" + total + " points this round. Total score is now " + totalNow + ".";
+          },
+          ptsDecision: "+100 correct decision",
+          ptsDecisionWrong: "0 points this round",
+          ptsZero: "0 points this round",
+          ptsEvidence: function (n) { return "+" + n + " clue bonus"; },
+          ptsResponse: "+75 right response",
+          ptsResponseWrong: "+0 less safe response",
+          ptsPerfect: "+50 perfect bonus",
+          tipLabel: "💡 Protection tip: ",
+          next: "Next Round",
+          finish: "See Final Result 🏆",
+          resultTitle: "Day complete!",
+          correctLabel: "First-try correct decisions",
+          evidenceLabel: "Clues checked",
+          finalTrustLabel: "Final trust",
+          nativeShare: "Share Score Card",
+          shareCopied: "Score text and link copied. The score-card image can still be downloaded.",
+          shareCancelled: "Sharing cancelled. The score-card image can still be downloaded.",
+          download: "Download Score Card",
+          copy: "📋 Copy Score Text",
+          copied: "✅ Copied Successfully!",
+          share: "𝕏 Share Score",
+          again: "Play Again",
+          footer: "Built for poidh bounty base/1586 — “Build the best AI scam detection game”.",
+          keyboardHint: "Keyboard: 1–3 clues / response • A Safe • P Scam • Enter next",
+          ranks: ["Perfect Family Guardian", "Trusted Family Guardian", "Sharp-Eyed Protector", "Rookie Defender", "Needs More Practice"],
+          resultLead: function (rank, trustValue) {
+            return trustHitZero
+              ? "The family became very anxious when trust touched 0%, so the final rank was lowered by one level. Your rank: " + rank + "."
+              : "Your family made it through the day with " + trustValue + "% trust. Your rank: " + rank + ".";
+          },
+          shareText: function (scoreValue, rank, trustValue) {
+            return "🛡️ I played Family Guard and scored " + scoreValue + "/4500 as a " + rank + ", with " + trustValue + "% family trust.\n" +
+              "15 rounds protecting my family from AI scams, including voice cloning and deepfakes. Can you do it?\n" +
+              "Built for poidh bounty base/1586: " + BOUNTY_URL + " #Base";
+          },
+          family: [
+            ["👵", "Sari", "Mother • receives several messages today"],
+            ["👴", "Rama", "Father • receives several calls today"],
+            ["👩", "Tika", "Daughter • receives voice and video messages"],
+            ["👨", "Budi", "Son • helps inspect family messages"]
+          ]
+        }
+      };
+
+          function deepfakeSvg() {
+            return '' +
+            '<div class="video-stage" aria-label="Simulated video call animation, not a real deepfake">' +
+              '<span class="live-badge">● SIMULATED VIDEO</span>' +
+              '<svg viewBox="0 0 520 360" role="img" aria-label="Simulated person on a video call">' +
+                '<defs>' +
+                  '<linearGradient id="roomWall" x1="0" y1="0" x2="0" y2="1">' +
+                    '<stop offset="0%" stop-color="#E0E7FF"/><stop offset="100%" stop-color="#C7D2FE"/>' +
+                  '</linearGradient>' +
+                  '<linearGradient id="shirtGrad" x1="0" y1="0" x2="1" y2="1">' +
+                    '<stop offset="0%" stop-color="#1D4ED8"/><stop offset="100%" stop-color="#0F766E"/>' +
+                  '</linearGradient>' +
+                  '<radialGradient id="faceLight" cx="50%" cy="38%" r="55%">' +
+                    '<stop offset="0%" stop-color="#FFFFFF" stop-opacity=".55"/>' +
+                    '<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>' +
+                  '</radialGradient>' +
+                '</defs>' +
+                '<rect width="520" height="360" fill="url(#roomWall)"/>' +
+                '<rect x="34" y="42" width="118" height="150" rx="10" fill="#EFF6FF" stroke="#94A3B8" stroke-width="5"/>' +
+                '<line x1="93" y1="42" x2="93" y2="192" stroke="#94A3B8" stroke-width="5"/>' +
+                '<line x1="34" y1="117" x2="152" y2="117" stroke="#94A3B8" stroke-width="5"/>' +
+                '<rect x="386" y="58" width="92" height="68" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="5"/>' +
+                '<circle cx="432" cy="92" r="20" fill="#FDE68A"/>' +
+                '<path d="M448 360 C448 292 488 258 520 248 L520 360 Z" fill="#166534" opacity=".75"/>' +
+                '<path d="M468 360 C470 306 438 282 414 270 C444 262 482 286 492 330 Z" fill="#15803D" opacity=".8"/>' +
+                '<path d="M92 360 C112 292 166 258 260 258 C354 258 408 292 428 360 Z" fill="url(#shirtGrad)"/>' +
+                '<path d="M218 268 L260 322 L302 268 L286 258 L260 292 L234 258 Z" fill="#EFF6FF"/>' +
+                '<rect x="232" y="218" width="56" height="58" rx="18" fill="#D97706"/>' +
+                '<ellipse cx="260" cy="158" rx="82" ry="98" fill="#F59E0B"/>' +
+                '<ellipse cx="260" cy="158" rx="82" ry="98" fill="url(#faceLight)">' +
+                  '<animate attributeName="opacity" values=".35;1;.25;.9;.35" dur="1.7s" repeatCount="indefinite"/>' +
+                '</ellipse>' +
+                '<path d="M176 150 C168 74 214 38 260 38 C310 38 354 76 344 152 C336 104 312 82 282 88 C246 96 204 82 190 118 C182 138 180 150 176 150 Z" fill="#1F2937"/>' +
+                '<path d="M202 142 Q226 130 248 142" fill="none" stroke="#1F2937" stroke-width="7" stroke-linecap="round"/>' +
+                '<path d="M274 142 Q296 130 318 142" fill="none" stroke="#1F2937" stroke-width="7" stroke-linecap="round"/>' +
+                '<g>' +
+                  '<ellipse cx="226" cy="162" rx="15" ry="9" fill="#FFFFFF"/>' +
+                  '<circle cx="226" cy="162" r="6" fill="#111827"/>' +
+                  '<ellipse cx="294" cy="162" rx="15" ry="9" fill="#FFFFFF"/>' +
+                  '<circle cx="294" cy="162" r="6" fill="#111827"/>' +
+                  '<animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .12;1 1;1 1" keyTimes="0;.88;.92;.96;1" dur="3.2s" repeatCount="indefinite"/>' +
+                '</g>' +
+                '<path d="M260 168 L248 198 Q260 206 272 198" fill="none" stroke="#B45309" stroke-width="6" stroke-linecap="round"/>' +
+                '<g>' +
+                  '<ellipse cx="260" cy="226" rx="34" ry="12" fill="#7C2D12"/>' +
+                  '<path d="M232 226 Q260 240 288 226" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>' +
+                  '<animateTransform attributeName="transform" type="scale" values="1 .55;1 1.25;1 .7;1 1.1;1 .55" dur=".48s" repeatCount="indefinite"/>' +
+                '</g>' +
+                '<rect x="0" y="282" width="520" height="16" fill="#FFFFFF" opacity=".28">' +
+                  '<animate attributeName="x" values="0;-22;16;0" dur="1.8s" repeatCount="indefinite"/>' +
+                  '<animate attributeName="opacity" values=".08;.55;.25;.08" dur="1.8s" repeatCount="indefinite"/>' +
+                '</rect>' +
+              '</svg>' +
+            '</div>';
+          }
+
+          function qrCells() {
+            var html = "";
+            for (var i = 0; i < 81; i++) {
+              html += (i % 7 === 0 || i % 11 === 0) ? '<i class="off"></i>' : '<i></i>';
+            }
+            return html;
+          }
+
+          function waveBars() {
+            var html = "";
+            for (var i = 0; i < 28; i++) html += "<i></i>";
+            return html;
+          }
+
+      var PHASES = {
+        morning: {  en: "🌅 Morning • Easy" },
+        midday: {  en: "☀️ Midday & Afternoon • Medium" },
+        night: {  en: "🌙 Night • Hard" }
+      };
+
+      var ROUNDS = [
+        {
+          phaseKey: "morning", isScam: false, appClass: "", avatar: "🏥",
+          title: {  en: "Reminder Message Arrives" },
+          recipient: {  en: "A message arrives on Sari's (Mother's) phone." },
+          sender: {  en: "Family Health Clinic" },
+          meta: {  en: "Saved contact • online" },
+          blocks: [
+            { evidenceIndex: 0, html: {
+              
+              en: '<div class="bubble">Good morning, Mrs. Sari. This is a reminder for your dental check-up tomorrow at 9:00 AM at Family Health Clinic.<span class="time">07:10</span></div>' } },
+            { evidenceIndex: 1, html: {
+              
+              en: '<div class="bubble">If you need to reschedule, please call the clinic number saved in your contacts.<span class="time">07:11</span></div>' } },
+            { evidenceIndex: 2, html: {
+              
+              en: '<div class="bubble">There is no need to reply to this message with any personal data.<span class="time">07:11</span></div>' } }
+          ],
+          evidence: [
+            { label: {  en: "Check the sender name" },
+              note: { 
+                      en: "✅ Genuine sign: the sender is the clinic contact already saved, not an unknown number pretending to be official." } },
+            { label: {  en: "Check the message content" },
+              note: { 
+                      en: "✅ Genuine sign: the message does not push you to open a link, download a file, or install an app." } },
+            { label: {  en: "Check any data request" },
+              note: { 
+                      en: "✅ Genuine sign: the clinic does not ask for a PIN, OTP, password, or card number by message." } }
+          ],
+          responses: [
+            {  en: "Note the appointment and go tomorrow at 9:00 AM." },
+            {  en: "Reply with your card number and PIN to lock the appointment." },
+            {  en: "Block the clinic's number so it stops bothering you." }
+          ],
+          correctResponse: 0,
+          reactionCorrect: { 
+                             en: "Sari smiles: “Good, I won't miss tomorrow's appointment. Thank you for checking calmly.”" },
+          reactionWrong: { 
+                           en: "Sari looks confused: “If we block the clinic's message, I might forget tomorrow's appointment.”" },
+          lessons: {
+            
+            en: ["Official messages usually do not force you to open links or install files.",
+                 "Check whether the sender is a contact you truly recognize."]
+          },
+          tip: { 
+                 en: "Never reply to a message with a PIN or OTP code, whoever the sender is." }
+        },
+        {
+          phaseKey: "morning", isScam: true, appClass: "", avatar: "📦",
+          title: {  en: "Package Message Arrives" },
+          recipient: {  en: "A message arrives on Sari's (Mother's) phone." },
+          sender: {  en: "+62 812-••••-4471" },
+          meta: {  en: "Unknown number" },
+          blocks: [
+            { evidenceIndex: 0, html: {
+              
+              en: '<div class="bubble">Hello, your shopping package is held at our warehouse. Check the receipt and complete your delivery address today.<span class="time">08:24</span></div>' } },
+            { evidenceIndex: 1, html: {
+              
+              en: '<div class="file-card">📎 <strong>Package_<wbr>Receipt_<wbr>Photo.<wbr>apk</strong><span class="danger-text">Android app file • 8.4 MB</span></div>' } },
+            { evidenceIndex: 2, html: {
+              
+              en: '<div class="link-card">🔗 <strong>official-package-check.xyz/track</strong><span>Tap to open the tracking page</span></div>' } }
+          ],
+          evidence: [
+            { label: {  en: "Check the message content" },
+              note: { 
+                      en: "🚨 Danger sign: the message claims there is a shopping package, but the family never ordered anything." } },
+            { label: {  en: "Check the attached file" },
+              note: { 
+                      en: "🚨 Danger sign: an .apk file is an app, not a photo. Installing it could give scammers access to the phone and bank accounts." } },
+            { label: {  en: "Check the link and sender" },
+              note: { 
+                      en: "🚨 Danger sign: an unknown personal number and a .xyz domain are not an official courier website." } }
+          ],
+          responses: [
+            {  en: "Install the file so you can see the receipt photo." },
+            {  en: "Delete the message, block the number, and tap nothing." },
+            {  en: "Open the link and fill in your full address so the package moves." }
+          ],
+          correctResponse: 1,
+          reactionCorrect: { 
+                             en: "Sari sighs with relief: “Good thing I didn't tap it. We really didn't order any package.”" },
+          reactionWrong: { 
+                           en: "Sari panics: “That app got installed… my phone slowed down and bank messages started arriving.”" },
+          lessons: {
+            
+            en: ["Never install an .apk file from a message, even if its name looks like a photo or receipt.",
+                 "If you did not order anything, treat package messages as suspicious."]
+          },
+          tip: { 
+                 en: "Check packages only through the courier's official app or website that you open yourself." }
+        },
+        {
+          phaseKey: "morning", isScam: true, appClass: "", avatar: "🎁",
+          title: {  en: "Prize Message Arrives" },
+          recipient: {  en: "A message arrives on Tika's (Daughter's) phone." },
+          sender: {  en: "+62 857-••••-9021" },
+          meta: {  en: "Unknown number" },
+          blocks: [
+            { evidenceIndex: 0, html: {
+              
+              en: '<div class="bubble">CONGRATULATIONS! Your number was chosen to win Rp25,000,000 in our loyal customer draw. Claim before 12:00 today!<span class="time">09:02</span></div>' } },
+            { evidenceIndex: 1, html: {
+              
+              en: '<div class="bubble">To release the prize, first transfer a Rp250,000 administration fee to the committee account.<span class="time">09:03</span></div>' } },
+            { evidenceIndex: 2, html: {
+              
+              en: '<div class="link-card">🔗 <strong>official-prize-claim.top/win</strong><span>Fill in your personal data and account number here</span></div>' } }
+          ],
+          evidence: [
+            { label: {  en: "Check the message content" },
+              note: { 
+                      en: "🚨 Danger sign: winning a draw you never entered, with an urgent deadline today." } },
+            { label: {  en: "Check the money request" },
+              note: { 
+                      en: "🚨 Danger sign: a real prize never asks the winner to pay a fee first to release it." } },
+            { label: {  en: "Check the link and sender" },
+              note: { 
+                      en: "🚨 Danger sign: a personal number and a .top domain are not any official organizer's address." } }
+          ],
+          responses: [
+            {  en: "Transfer the administration fee before the deadline passes." },
+            {  en: "Fill in your data on the link, but do not transfer yet." },
+            {  en: "Ignore it, delete the message, and block the number." }
+          ],
+          correctResponse: 2,
+          reactionCorrect: { 
+                             en: "Tika chuckles: “A prize you have to pay for first is not a prize.”" },
+          reactionWrong: { 
+                           en: "Tika regrets it: “The fee is gone, and the prize never arrived.”" },
+          lessons: {
+            
+            en: ["You cannot win a draw you never entered.",
+                 "Urgency plus pay-first is the classic prize scam pattern."]
+          },
+          tip: { 
+                 en: "Check any draw only through the organizer's official channels that you open yourself." }
+        },
+        {
+          phaseKey: "morning", isScam: false, appClass: "bank", avatar: "🧾",
+          title: {  en: "Billing Notice Arrives" },
+          recipient: {  en: "A message arrives on Rama's (Father's) phone. The family customer number ends in 7781." },
+          sender: {  en: "PowerGrid Official" },
+          meta: {  en: "Saved contact • online" },
+          blocks: [
+            { evidenceIndex: 0, html: {
+              
+              en: '<div class="bubble">This month, the electricity bill is Rp312,450 for customer number ••••7781. Due on the 20th.<span class="time">09:40</span></div>' } },
+            { evidenceIndex: 1, html: {
+              
+              en: '<div class="bubble">Pay through the official app, an ATM, or the payment counter you usually use.<span class="time">09:40</span></div>' } },
+            { evidenceIndex: 2, html: {
+              
+              en: '<div class="bubble">We never ask for a PIN or OTP code. Ignore any message that asks for one.<span class="time">09:41</span></div>' } }
+          ],
+          evidence: [
+            { label: {  en: "Check the sender name" },
+              note: { 
+                      en: "✅ Genuine sign: the sender is the saved official contact and customer number ••••7781 matches the family number ending in 7781 shown above." } },
+            { label: {  en: "Check the payment method" },
+              note: { 
+                      en: "✅ Genuine sign: payment is directed to the usual official channels, not a strange link or personal account." } },
+            { label: {  en: "Check any data request" },
+              note: { 
+                      en: "✅ Genuine sign: the message actually warns you never to give your PIN or OTP to anyone." } }
+          ],
+          responses: [
+            {  en: "Pay through the official app before the 20th." },
+            {  en: "Ask for an officer's personal account number to pay faster." },
+            {  en: "Ignore it; bills sent by message are always scams." }
+          ],
+          correctResponse: 0,
+          reactionCorrect: { 
+                             en: "Rama nods: “The bill matches. We'll pay through the official app.”" },
+          reactionWrong: { 
+                           en: "Rama frowns: “If we ignore a real bill, the power could be cut off.”" },
+          lessons: {
+            
+            en: ["A genuine message is not automatically safe, but its signs can be checked one by one.",
+                 "A matching amount and customer number are strong signs the message is genuine."]
+          },
+          tip: { 
+                 en: "Always pay bills through official channels you open yourself, never from a message link." }
+        },
+        {
+          phaseKey: "morning", isScam: true, appClass: "qr", avatar: "🧾",
+          title: {  en: "Payment Code Message Arrives" },
+          recipient: {  en: "A message arrives on Sari's (Mother's) phone." },
+          sender: {  en: "+62 813-••••-2210" },
+          meta: {  en: "Unknown number" },
+          blocks: [
+            { evidenceIndex: 0, html: {
+              
+              en: '<div class="bubble">Madam, this is the store cashier. You overpaid yesterday, we will refund you through this code. Scan to release the funds.<span class="time">10:15</span></div>' } },
+            { evidenceIndex: 1, html: {
+                en: '<div class="qr-card"><strong>QR Payment Refund Code</strong><div class="qr" aria-hidden="true">' + qrCells() + '</div><span>Scan with your payment app</span></div>' } },
+            { evidenceIndex: 2, html: {
+              
+              en: '<div class="bubble">After scanning, enter your PIN and press pay so the funds arrive. Do not tell anyone.<span class="time">10:16</span></div>' } }
+          ],
+          evidence: [
+            { label: {  en: "Check the message content" },
+              note: { 
+                      en: "🚨 Danger sign: claiming to be a store cashier from a personal number, though Mother never overpaid." } },
+            { label: {  en: "Check the payment code" },
+              note: { 
+                      en: "🚨 Danger sign: scanning a QR payment code means paying, not receiving. A refund never needs the receiver to scan a code." } },
+            { label: {  en: "Check the PIN request" },
+              note: { 
+                      en: "🚨 Danger sign: asked to enter a PIN and press pay, then told to tell no one." } }
+          ],
+          responses: [
+            {  en: "Scan the code and enter your PIN so the money comes back." },
+            {  en: "Do not scan. Ask the store directly through its official number or visit the store." },
+            {  en: "Forward this code to family so they can release the funds." }
+          ],
+          correctResponse: 1,
+          reactionCorrect: { 
+                             en: "Sari breathes with relief: “Good thing I didn't scan it. Scanning means paying.”" },
+          reactionWrong: { 
+                           en: "Sari is shocked: “My balance went down, not up…”" },
+          lessons: {
+            
+            en: ["A QR payment code for receiving money is made by the receiver, not sent by a scammer to be scanned.",
+                 "A refund never asks the receiver for a PIN."]
+          },
+          tip: { 
+                 en: "Before scanning any code, read the receiver's name and amount on the app screen." }
+        },
+        {
+          phaseKey: "midday", isScam: true, appClass: "call", avatar: "📞",
+          title: {  en: "Phone Call for Father" },
+          recipient: {  en: "A phone call comes in on Rama's (Father's) phone." },
+          sender: {  en: "+62 821-••••-7788" },
+          meta: {  en: "Unknown number" },
+          blocks: [
+            { evidenceIndex: 0, html: {
+              
+              en: '<div class="bubble">“Good afternoon, Mr. Rama. I am from the bank customer service. There is a suspicious transaction on your account.”<span class="time">12:05</span></div>' } },
+            { evidenceIndex: 1, html: {
+              
+              en: '<div class="bubble">“To cancel it, tell me the six-digit OTP code that just arrived on your phone. Hurry, before the money is gone.”<span class="time">12:06</span></div>' } },
+            { evidenceIndex: 2, html: {
+              
+              en: '<div class="bubble">“Do not hang up and do not call the branch, or the process will fail.”<span class="time">12:06</span></div>' } }
+          ],
+          evidence: [
+            { label: {  en: "Check the caller's number" },
+              note: { 
+                      en: "🚨 Danger sign: claiming to be bank customer service, but calling from an unknown personal number." } },
+            { label: {  en: "Check the code request" },
+              note: { 
+                      en: "🚨 Danger sign: a bank never asks for your OTP code. That code is the key to your account." } },
+            { label: {  en: "Check the time pressure" },
+              note: { 
+                      en: "🚨 Danger sign: forbidden to hang up or call the branch so you have no time to think and verify." } }
+          ],
+          responses: [
+            {  en: "Read out the OTP code so the transaction is cancelled." },
+            {  en: "Ask the caller to wait, then give only half the code." },
+            {  en: "Hang up, then contact the bank through the official number on your card or app." }
+          ],
+          correctResponse: 2,
+          reactionCorrect: { 
+                             en: "Rama hangs up: “A real bank would never ask for that code. Let's check through the app.”" },
+          reactionWrong: { 
+                           en: "Rama goes pale: “A notification just said money left the account…”" },
+          lessons: {
+            
+            en: ["An OTP code is only for you to enter yourself, never to read out to anyone.",
+                 "Scammers use panic so you have no time to verify."]
+          },
+          tip: { 
+                 en: "Hang up on suspicious calls, then contact the bank through the official number you find yourself." }
+        },
+        {
+          phaseKey: "midday", isScam: false, appClass: "bank", avatar: "🏦",
+          title: {  en: "Security Warning Arrives" },
+          recipient: {  en: "A message arrives on Rama's (Father's) phone." },
+          sender: {  en: "National Bank Official" },
+          meta: {  en: "Saved contact • online" },
+          blocks: [
+            { evidenceIndex: 0, html: {
+              
+              en: '<div class="bubble">We detected a sign-in attempt to your app from a new device at 12:20. If this was not you, please review your account security.<span class="time">12:21</span></div>' } },
+            { evidenceIndex: 1, html: {
+              
+              en: '<div class="bubble">Open the official app already installed on your phone to check. Do not open links from any message.<span class="time">12:21</span></div>' } },
+            { evidenceIndex: 2, html: {
+              
+              en: '<div class="bubble">Our officers will never ask for your PIN, password, or OTP code by phone or message.<span class="time">12:22</span></div>' } }
+          ],
+          evidence: [
+            { label: {  en: "Check the sender name" },
+              note: { 
+                      en: "✅ Genuine sign: the sender is the saved official bank contact, and the time matches a real sign-in attempt." } },
+            { label: {  en: "Check the instructions" },
+              note: { 
+                      en: "✅ Genuine sign: you are told to open the official app yourself and warned not to open message links." } },
+            { label: {  en: "Check any data request" },
+              note: { 
+                      en: "✅ Genuine sign: there is no request for a PIN, password, or OTP at all." } }
+          ],
+          responses: [
+            {  en: "Open the official app yourself, review signed-in devices, and change your password if needed." },
+            {  en: "Reply to this message with your password so an officer can check." },
+            {  en: "Ignore and delete it; all bank warnings are scams." }
+          ],
+          correctResponse: 0,
+          reactionCorrect: { 
+                             en: "Rama opens the app: “Good, we'll check ourselves. Let's remove that unknown device.”" },
+          reactionWrong: { 
+                           en: "Rama worries: “If we ignore a real warning, someone else could get into the account.”" },
+          lessons: {
+            
+            en: ["A genuine warning directs you to the official app, not to a link.",
+                 "Not every bank message is a scam; check its signs calmly."]
+          },
+          tip: { 
+                 en: "Turn on fingerprint or face lock on your banking app." }
+        },
+        {
+          phaseKey: "midday", isScam: true, appClass: "", avatar: "💼",
+          title: {  en: "Job Offer Message Arrives" },
+          recipient: {  en: "A message arrives on Budi's (Son's) phone." },
+          sender: {  en: "+62 895-••••-3317" },
+          meta: {  en: "Unknown number" },
+          blocks: [
+            { evidenceIndex: 0, html: {
+              
+              en: '<div class="bubble">Hello, we are opening part-time work from home. The task is liking products, pay Rp300,000 per day.<span class="time">13:10</span></div>' } },
+            { evidenceIndex: 1, html: {
+              
+              en: '<div class="bubble">Your first task was already paid Rp50,000 to your e-wallet as proof we are serious.<span class="time">13:12</span></div>' } },
+            { evidenceIndex: 2, html: {
+              
+              en: '<div class="bubble">For the next task, deposit Rp500,000 first. It returns as Rp650,000 with commission. Only 2 spots left today.<span class="time">13:15</span></div>' } }
+          ],
+          evidence: [
+            { label: {  en: "Check the offer" },
+              note: { 
+                      en: "🚨 Danger sign: big pay for a trivial task, offered from a personal number with no clear company name." } },
+            { label: {  en: "Check the first payment" },
+              note: { 
+                      en: "🚨 Danger sign: a small first payment is bait so you trust them and dare a bigger deposit." } },
+            { label: {  en: "Check the deposit request" },
+              note: { 
+                      en: "🚨 Danger sign: a real job never asks the worker to deposit money in order to work." } }
+          ],
+          responses: [
+            {  en: "Deposit Rp500,000; the first task was already proven paid." },
+            {  en: "Stop, do not deposit, block the number, and tell your family." },
+            {  en: "Deposit half first to try it out." }
+          ],
+          correctResponse: 1,
+          reactionCorrect: { 
+                             en: "Budi nods: “That small payment was bait. Good thing we stopped before depositing.”" },
+          reactionWrong: { 
+                           en: "Budi looks down: “The deposit never came back, and the number vanished.”" },
+          lessons: {
+            
+            en: ["A job that asks for a deposit is a scam, however convincing it looks.",
+                 "Small bait at the start makes victims brave enough to pay much more."]
+          },
+          tip: { 
+                 en: "Look for work only through official company channels you can verify yourself." }
+        },
+        {
+          phaseKey: "midday", isScam: true, appClass: "", avatar: "🌐",
+          title: {  en: "Website Link Arrives" },
+          recipient: {  en: "A message arrives on Budi's (Son's) phone." },
+          sender: {  en: "+62 838-••••-6642" },
+          meta: {  en: "Unknown number" },
+          blocks: [
+            { evidenceIndex: 0, html: {
+              
+              en: '<div class="bubble">Your e-wallet account will be frozen tonight. Verify now so your balance is not lost.<span class="time">15:30</span></div>' } },
+            { evidenceIndex: 1, html: {
+              
+              en: '<div class="link-card">🔗 <strong>mywallet-secure-login.xyz/verify</strong><span>Sign in with your phone number and PIN</span></div>' } },
+            { evidenceIndex: 2, html: {
+              
+              en: '<div class="bubble">The verification page looks exactly like the official app, so it is safe to fill in.<span class="time">15:31</span></div>' } }
+          ],
+          evidence: [
+            { label: {  en: "Check the message content" },
+              note: { 
+                      en: "🚨 Danger sign: a freeze threat for tonight so you panic and skip checking." } },
+            { label: {  en: "Check the website address" },
+              note: { 
+                      en: "🚨 Danger sign: the address is not the payment service's official domain, but a look-alike name ending in .xyz." } },
+            { label: {  en: "Check the sign-in request" },
+              note: { 
+                      en: "🚨 Danger sign: a fake site can copy the official app's look to steal your number and PIN." } }
+          ],
+          responses: [
+            {  en: "Open the link and sign in so the account is not frozen." },
+            {  en: "Open the link, but enter a wrong PIN to test it." },
+            {  en: "Do not open the link. Check the account through the official app already installed." }
+          ],
+          correctResponse: 2,
+          reactionCorrect: { 
+                             en: "Budi checks the official app: “My account is fine. That link was a trap.”" },
+          reactionWrong: { 
+                           en: "Budi is stunned: “My balance moved after I signed in on that site…”" },
+          lessons: {
+            
+            en: ["A look that copies the official app does not prove a site is genuine.",
+                 "The website address is the most important clue; check it letter by letter."]
+          },
+          tip: { 
+                 en: "Sign in to financial services only through the official app, never through a message link." }
+        },
+        {
+          phaseKey: "midday", isScam: true, appClass: "", avatar: "👵",
+          title: {  en: "New Number Message Arrives" },
+          recipient: {  en: "A message arrives on Tika's (Daughter's) phone." },
+          sender: {  en: "+62 812-••••-9905" },
+          meta: {  en: "Number not saved" },
+          blocks: [
+            { evidenceIndex: 0, html: {
+              
+              en: '<div class="bubble">Tika, this is Mother. My phone broke, this is my new number. Save it, please.<span class="time">16:45</span></div>' } },
+            { evidenceIndex: 1, html: {
+              
+              en: '<div class="bubble">I am at the store and short of money for shopping. Transfer Rp750,000 to this account now, please.<span class="time">16:46</span></div>' } },
+            { evidenceIndex: 2, html: {
+              
+              en: '<div class="bubble">Do not call my old number, that phone is completely dead. Hurry, the cashier is waiting.<span class="time">16:47</span></div>' } }
+          ],
+          evidence: [
+            { label: {  en: "Check the sender's number" },
+              note: { 
+                      en: "🚨 Danger sign: claiming to be Mother, but from a new unsaved number not proven to be hers." } },
+            { label: {  en: "Check the money request" },
+              note: { 
+                      en: "🚨 Danger sign: immediately asking for a transfer to an account, with none of the usual conversation." } },
+            { label: {  en: "Check the verification ban" },
+              note: { 
+                      en: "🚨 Danger sign: forbidden to call the old number, the easiest way to prove whether this is really Mother." } }
+          ],
+          responses: [
+            {  en: "Transfer now; Mother is waiting at the cashier." },
+            {  en: "Call Mother's old number and ask for the family password before helping." },
+            {  en: "Reply asking for a photo of Mother's ID card as proof." }
+          ],
+          correctResponse: 1,
+          reactionCorrect: { 
+                             en: "Tika calls the old number: “Mother answered from home. That new number was a scammer.”" },
+          reactionWrong: { 
+                           en: "Tika cries: “The money went to a stranger pretending to be Mother…”" },
+          lessons: {
+            
+            en: ["A new number claiming to be family must be proven through the known old number.",
+                 "Being forbidden to verify is a very strong danger sign."]
+          },
+          tip: { 
+                 en: "Create a family password known only to family members, for emergencies." }
+        },
+        {
+          phaseKey: "night", isScam: false, appClass: "", avatar: "👨",
+          title: {  en: "Family Message Arrives" },
+          recipient: {  en: "A message arrives on Tika's (Daughter's) phone." },
+          sender: {  en: "Budi" },
+          meta: {  en: "Saved contact • online" },
+          blocks: [
+            { evidenceIndex: 0, html: {
+              
+              en: '<div class="bubble">Tika, I am home already. Mother cooked your favorite sour vegetable soup, what time will you be home?<span class="time">18:20</span></div>' } },
+            { evidenceIndex: 1, html: {
+              
+              en: '<div class="bubble">If a new number claims to be me and asks for money, do not trust it. Call this number to verify.<span class="time">18:21</span></div>' } },
+            { evidenceIndex: 2, html: {
+              
+              en: '<div class="bubble">No need to hurry, traffic is bad. Just let us know when you are close.<span class="time">18:21</span></div>' } }
+          ],
+          evidence: [
+            { label: {  en: "Check the sender name" },
+              note: { 
+                      en: "✅ Genuine sign: the message comes from Budi's saved contact, the same number as usual." } },
+            { label: {  en: "Check the stance on new numbers" },
+              note: { 
+                      en: "✅ Genuine sign: he actually reminds you to verify through the saved number, without asking for a password or money." } },
+            { label: {  en: "Check the message content" },
+              note: { 
+                      en: "✅ Genuine sign: there is no money request, link, or time pressure at all." } }
+          ],
+          responses: [
+            {  en: "Reply as usual and share your arrival time." },
+            {  en: "Ask Budi to transfer money first as proof he is real." },
+            {  en: "Block Budi's contact because the message is suspicious." }
+          ],
+          correctResponse: 0,
+          reactionCorrect: { 
+                             en: "Tika smiles: “This is the real Budi. Same number, ordinary message.”" },
+          reactionWrong: { 
+                           en: "Budi is confused at home: “Why was my number blocked? I only asked when you'd be home.”" },
+          lessons: {
+            
+            en: ["A saved contact and an ordinary message help tell genuine messages from imitations. A family password is never written in chat.",
+                 "A genuine message feels ordinary: no money, no link, no urgency."]
+          },
+          tip: { 
+                 en: "Save family numbers with clear names, and beware new numbers claiming to be family." }
+        },
+        {
+          phaseKey: "night", isScam: true, appClass: "", avatar: "🎙️",
+          title: {  en: "Voice Message Arrives" },
+          recipient: {  en: "A voice message arrives on Sari's (Mother's) phone. Listen to the audio." },
+          sender: {  en: "+62 857-••••-1180" },
+          meta: {  en: "Number not saved" },
+          blocks: [
+            { evidenceIndex: 0, html: {
+              en: '<div class="voice-card audio-card"><strong>▶ Voice message • 0:15</strong><div class="wave" aria-hidden="true">' + waveBars() + '</div><audio controls preload="metadata" src="assets/voice-grandson-scam.mp3"></audio><div class="transcript"><strong>Transcript:</strong>“Hi Grandma... it is me, Danny. I am using a borrowed phone. I was in a car accident and the police are holding me here. Please do not tell Mom, she will freak out. I need you to send two thousand dollars by courier, right now. Please, Grandma, hurry.”</div></div>' } },
+            { evidenceIndex: 1, html: {
+              
+              en: '<div class="bubble">Grandma, do not call my old number, my phone was taken. Send it by courier, not through the bank.<span class="time">19:05</span></div>' } },
+            { evidenceIndex: 2, html: {
+              
+              en: '<div class="bubble">Please keep this secret from everyone until I am free.<span class="time">19:06</span></div>' } }
+          ],
+          evidence: [
+            { label: {  en: "Check the voice and sender" },
+              note: { 
+                      en: "🚨 Danger sign: a voice can be cloned by AI from samples on social media. The number is not the grandson's saved number either." } },
+            { label: {  en: "Check the money request" },
+              note: { 
+                      en: "🚨 Danger sign: asking for big money by courier and forbidding calls to the old number, so it cannot be verified." } },
+            { label: {  en: "Check the secrecy" },
+              note: { 
+                      en: "🚨 Danger sign: asked to keep it secret from family, when family is exactly who could verify the truth." } }
+          ],
+          responses: [
+            {  en: "Send the money by courier before it is too late." },
+            {  en: "Call the grandson's saved number and ask for the family password." },
+            {  en: "Reply to the voice message asking him to repeat his name." }
+          ],
+          correctResponse: 1,
+          reactionCorrect: { 
+                             en: "Sari calls the saved number: “My grandson is fine at home. That voice was an imitation.”" },
+          reactionWrong: { 
+                           en: "Sari cries: “The courier took the money, and my grandson was fine all along…”" },
+          lessons: {
+            
+            en: ["A voice that sounds like family is not necessarily real; AI can clone a voice from a short recording.",
+                 "An emergency that forbids verification is almost always a scam."]
+          },
+          tip: { 
+                 en: "Always verify family emergencies through the saved number and the family password." }
+        },
+        {
+          phaseKey: "night", isScam: true, appClass: "call", avatar: "🏦",
+          title: {  en: "Voice Call Arrives" },
+          recipient: {  en: "A call comes in on Rama's (Father's) phone. Listen to the audio." },
+          sender: {  en: "+62 821-••••-5540" },
+          meta: {  en: "Unknown number" },
+          blocks: [
+            { evidenceIndex: 0, html: {
+              en: '<div class="voice-card audio-card"><strong>▶ Call recording • 0:15</strong><div class="wave" aria-hidden="true">' + waveBars() + '</div><audio controls preload="metadata" src="assets/voice-bank-fraud-scam.mp3"></audio><div class="transcript"><strong>Transcript:</strong>“This is the fraud department at National Trust Bank calling about your account. We have detected three suspicious charges. To cancel them, I need you to read back the six-digit code we just texted you. Do not hang up, and do not tell anyone — the scammer may still be on the other line.”</div></div>' } },
+            { evidenceIndex: 1, html: {
+              
+              en: '<div class="bubble">Your verification code: 483920. Do not give this code to anyone, including bank officers.<span class="time">19:40</span></div>' } },
+            { evidenceIndex: 2, html: {
+              
+              en: '<div class="bubble">“Read the code quickly, sir. Every second, the scammer transactions keep running.”<span class="time">19:41</span></div>' } }
+          ],
+          evidence: [
+            { label: {  en: "Check the voice and caller" },
+              note: { 
+                      en: "🚨 Danger sign: an officer's voice can be made by AI, and the bank name is not where Rama keeps his money." } },
+            { label: {  en: "Check the code message" },
+              note: { 
+                      en: "🚨 Danger sign: the code message itself warns never to give it to anyone, including bank officers." } },
+            { label: {  en: "Check the time pressure" },
+              note: { 
+                      en: "🚨 Danger sign: forbidden to hang up or tell anyone, the same pattern as this afternoon's scam." } }
+          ],
+          responses: [
+            {  en: "Read out code 483920 so the transactions are cancelled." },
+            {  en: "Ask the caller to state their full name and employee number first." },
+            {  en: "Hang up, give no code, and check the account through the official app." }
+          ],
+          correctResponse: 2,
+          reactionCorrect: { 
+                             en: "Rama hangs up: “The voice was convincing, but the code must still never be given.”" },
+          reactionWrong: { 
+                           en: "Rama goes silent: “That code was the key to my account, and I just gave it away…”" },
+          lessons: {
+            
+            en: ["A convincing officer's voice can be made by AI; what matters is the request, not the voice.",
+                 "A bank never asks for a verification code by phone."]
+          },
+          tip: { 
+                 en: "Read the warning inside the code message itself; it was written to protect you." }
+        },
+        {
+          phaseKey: "night", isScam: true, appClass: "video", avatar: "📹",
+          title: {  en: "Video Call Arrives" },
+          recipient: {  en: "A video call comes in on Tika's (Daughter's) phone." },
+          sender: {  en: "Video call" },
+          meta: {  en: "New account • blurry camera" },
+          blocks: [
+            { evidenceIndex: 0, html: {
+              en: '<div class="video-card">' + deepfakeSvg() + '</div>' } },
+            { evidenceIndex: 1, html: {
+              
+              en: '<div class="bubble">“Tika, this is Budi. My signal is bad. Please approve a transfer for my client now, I will explain later.”<span class="time">20:15</span></div>' } },
+            { evidenceIndex: 2, html: {
+              
+              en: '<div class="bubble">“Do not record this call and do not call any other number yet.”<span class="time">20:16</span></div>' } }
+          ],
+          evidence: [
+            { label: {  en: "Check the face on video" },
+              note: { 
+                      en: "🚨 Danger sign: lip movement does not match the voice, blinking is stiff, and face lighting flickers unnaturally. These are deepfake signs. In this game the face is only an animation simulating that situation, not a real deepfake." } },
+            { label: {  en: "Check the request on the call" },
+              note: { 
+                      en: "🚨 Danger sign: claiming to be Budi but asking to approve a client transfer, something the real Budi never does." } },
+            { label: {  en: "Check the account and instructions" },
+              note: { 
+                      en: "🚨 Danger sign: a new account, blurry camera, and bans on recording and calling other numbers." } }
+          ],
+          responses: [
+            {  en: "Approve the transfer; the face is clearly Budi." },
+            {  en: "Hang up, then call Budi on his saved number to verify. A hand wave is only an extra if needed." },
+            {  en: "Record this call and share it so others are warned." }
+          ],
+          correctResponse: 1,
+          reactionCorrect: { 
+                             en: "Tika hangs up and calls the saved number: “The real Budi answered from home. That caller was a scammer.”" },
+          reactionWrong: { 
+                           en: "Tika trembles: “It was Budi's face, but the money went to a stranger…”" },
+          lessons: {
+            
+            en: ["A face on video can be imitated by AI; check lips, blinking, and face lighting.",
+                 "Hanging up and verifying through the saved number is the main step; a random gesture is only an extra."]
+          },
+          tip: { 
+                 en: "For money requests by video, always verify through the saved number after hanging up." }
+        },
+        {
+          phaseKey: "night", isScam: true, appClass: "", avatar: "📈",
+          title: {  en: "Offer Message Arrives" },
+          recipient: {  en: "A message arrives on Rama's (Father's) phone." },
+          sender: {  en: "+62 899-••••-7712" },
+          meta: {  en: "Unknown number" },
+          blocks: [
+            { evidenceIndex: 0, html: {
+              
+              en: '<div class="bubble">An official AI bot investment program from a famous economist. Thirty percent profit per month, guaranteed risk-free.<span class="time">21:00</span></div>' } },
+            { evidenceIndex: 1, html: {
+              
+              en: '<div class="bubble">Look at our member profit screenshots. Twelve thousand people joined this week.<span class="time">21:01</span></div>' } },
+            { evidenceIndex: 2, html: {
+              
+              en: '<div class="link-card">🔗 <strong>official-bot-invest.top/register</strong><span>First deposit minimum Rp1,000,000, quota closes tonight</span></div>' } }
+          ],
+          evidence: [
+            { label: {  en: "Check the promise" },
+              note: { 
+                      en: "🚨 Danger sign: large guaranteed risk-free profit does not exist in real investing." } },
+            { label: {  en: "Check the proof" },
+              note: { 
+                      en: "🚨 Danger sign: profit screenshots and member counts are easy to fake, and a famous face can be used without permission." } },
+            { label: {  en: "Check the link and urgency" },
+              note: { 
+                      en: "🚨 Danger sign: a .top domain is not a licensed investment company, and quota closing tonight is classic pressure." } }
+          ],
+          responses: [
+            {  en: "Deposit Rp1,000,000 before the quota closes." },
+            {  en: "Deposit a small amount first to prove the profit." },
+            {  en: "Refuse, block the number, and check investment licenses only through the regulator's official channels." }
+          ],
+          correctResponse: 2,
+          reactionCorrect: { 
+                             en: "Rama closes the message: “Guaranteed risk-free profit only exists in scams.”" },
+          reactionWrong: { 
+                           en: "Rama looks down: “The deposit cannot be withdrawn, and the site is gone…”" },
+          lessons: {
+            
+            en: ["The bigger the risk-free profit promise, the more certain it is a scam.",
+                 "A famous face and screenshots are not proof of a license or profit."]
+          },
+          tip: { 
+                 en: "Check an investment company's license through the regulator's official channels before depositing anything." }
+        }
+      ];
+
+
+  // Maze-specific wording, layered over the shared round data.
+  UI.en.eyebrow = "🌿 Longer maze with dead-end paths • 15 question stones • 8–12 minutes";
+  UI.en.heroLead = "Walk with Sari through the village maze from morning to night. Touch the 15 question stones along the path: each stone opens a message, call, voice note, or video that arrived on the family's phones. Inspect the evidence, decide calmly, choose the right response, then bring Sari home. Each stone blocks the only way through its corridor: it only opens, vanishes, and opens the road to the next area when both your decision and your response are right; if you get one wrong, the stone stays closed and pulsing, the road stays shut, and the question is asked again until you get it right. The lightning button walks you straight to the next event. Points are paid only when both the decision and the response are right on the first attempt; a wrong first attempt makes that round score zero. This longer maze is full of tempting side paths that look like shortcuts but end in dead ends, so if a road stops, walk back and try another turning. Dead ends never cost points or trust; they only cost you the walk. Gentle music starts when you begin; the speaker button mutes music and sound.";
+  UI.en.step3Text = "Choose the safest action. Only a correct first attempt earns points; a wrong first attempt makes that round score zero, then the question repeats until correct and the stone opens.";
+  UI.en.step1Text = "Walk with the arrow buttons or keyboard. Touch the pulsing stone. Drag the map to look around.";
+  UI.en.start = "Start Walking";
+  UI.en.instruction = "🔎 Step 1: tap the ? markers on the message or the evidence buttons. Check at least 2 clues before deciding.";
+  UI.en.next = "Keep Walking";
+  UI.en.finish = "Bring Sari Home 🏠";
+  UI.en.keyboardHint = "Keyboard: arrows / WASD to walk • 1–3 clues / response • A Safe • P Scam • Enter next";
+  var EXTRA = {
+    
+    en: {
+      objectiveStone: function (n) { return "🧭 Find question stone " + n + " of 15"; },
+      objectiveGoal: "🏠 All stones done. Bring Sari to the home at the end of the maze!",
+      objectiveStart: "🏠 Find the first question stone.",
+      skip: "⚡ Skip to Event",
+      skipHome: "⚡ Skip Home",
+      desktopHint: "⌨️ Desktop: use the arrow keys or WASD to walk.",
+      stoneDoneStatus: function (done) { return "Stone done and the road is open. " + done + " of 15 stones done."; }
+    }
+  };
+
+  function ui() { return UI[lang]; }
+  function currentRound() { return ROUNDS[order[roundIndex]]; }
+
+  function tone(freq, endFreq, dur, type, vol, delay) {
+    if (!soundOn) return;
+    try {
+      var AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return;
+      audioCtx = audioCtx || new AudioCtor();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var t = audioCtx.currentTime + (delay || 0);
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, t);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+      gain.gain.setValueAtTime(vol || 0.12, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + dur + 0.02);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + dur + 0.04);
+    } catch (e) { /* sound is optional */ }
+  }
+  function clickSound() { tone(880, 660, 0.09, "sine", 0.12, 0); }
+  function stepSound() { tone(190, 140, 0.07, "triangle", 0.035, 0); }
+  function stoneSound() { tone(659, null, 0.12, "sine", 0.14, 0); tone(988, null, 0.18, "sine", 0.14, 0.1); }
+  function correctSound() { tone(523, null, 0.14, "sine", 0.15, 0); tone(659, null, 0.14, "sine", 0.15, 0.12); tone(784, null, 0.24, "sine", 0.16, 0.24); }
+  /* ---- Gentle background music: an original looping village melody
+     composed for this game, generated with WebAudio. No audio files.
+     Starts only after the player interacts; the speaker button mutes
+     music and sound together; volume ducks during question panels. ---- */
+  var musicGain = null, musicTimer = null, musicStep = 0, musicNextTime = 0, musicStarted = false;
+  var MUSIC_NOTES = [
+    // [midi note, beats] simple original morning-village melody in C major
+    [72,1],[76,1],[79,1.5],[76,.5],[74,1],[72,1],[69,1.5],[0,.5],
+    [72,1],[74,1],[76,1.5],[74,.5],[72,1],[69,1],[67,2],
+    [69,1],[72,1],[74,1.5],[72,.5],[69,1],[67,1],[64,1.5],[0,.5],
+    [67,1],[69,1],[72,1.5],[74,.5],[72,2],[0,2]
+  ];
+  var MUSIC_BASS = [48,55,53,55, 48,55,50,55, 45,52,53,52, 48,55,48,43];
+  function midiHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function musicNote(freq, at, dur, type, vol) {
+    var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(vol, at + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    osc.connect(g); g.connect(musicGain);
+    osc.start(at); osc.stop(at + dur + 0.05);
+  }
+  function scheduleMusic() {
+    if (!audioCtx || !musicGain) return;
+    var beat = 0.42; // gentle tempo
+    while (musicNextTime < audioCtx.currentTime + 0.35) {
+      var idx = musicStep % MUSIC_NOTES.length;
+      var note = MUSIC_NOTES[idx];
+      if (note[0] > 0) {
+        musicNote(midiHz(note[0]), musicNextTime, note[1] * beat * 1.15, "triangle", 0.16);
+        musicNote(midiHz(note[0]) * 2, musicNextTime, note[1] * beat * 0.7, "sine", 0.035);
+      }
+      if (musicStep % 2 === 0) {
+        var bass = MUSIC_BASS[(musicStep / 2) % MUSIC_BASS.length];
+        musicNote(midiHz(bass), musicNextTime, beat * 1.8, "sine", 0.11);
+      }
+      musicNextTime += note[1] * beat;
+      musicStep++;
+    }
+  }
+  function startMusic() {
+    if (musicStarted) { updateMusicLevel(); return; }
+    try {
+      var AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return;
+      audioCtx = audioCtx || new AudioCtor();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      musicGain = audioCtx.createGain();
+      musicGain.gain.value = 0;
+      musicGain.connect(audioCtx.destination);
+      musicNextTime = audioCtx.currentTime + 0.08;
+      musicStep = 0;
+      musicTimer = setInterval(scheduleMusic, 120);
+      scheduleMusic();
+      musicStarted = true;
+      updateMusicLevel();
+    } catch (e) { /* music is optional */ }
+  }
+  function updateMusicLevel() {
+    if (!musicGain || !audioCtx) return;
+    var level = !soundOn ? 0 : (screen === "event" ? 0.028 : 0.11);
+    try {
+      musicGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      musicGain.gain.setTargetAtTime(level, audioCtx.currentTime, 0.35);
+    } catch (e) { musicGain.gain.value = level; }
+  }
+  function wrongSound() { tone(220, 196, 0.22, "sawtooth", 0.07, 0); tone(174, 147, 0.3, "sawtooth", 0.07, 0.16); }
+
+  /* ================= Maze ================= */
+  var TILE = 64, COLS = 25, ROWS = 61;
+  var WORLD_W = COLS * TILE, WORLD_H = ROWS * TILE;
+  function mulberry(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function hash2(x, y) {
+    var h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+    return h - Math.floor(h);
+  }
+  var grid = [];
+  var startTile = { x: 1, y: 1 };
+  var goalTile = { x: COLS - 2, y: ROWS - 2 };
+  var stones = [];
+  var deadEnds = [];
+
+  function buildMaze() {
+    var rnd = mulberry(3330);
+    grid = [];
+    for (var y = 0; y < ROWS; y++) { grid.push(new Array(COLS).fill(1)); }
+    var stack = [[1, 1]];
+    grid[1][1] = 0;
+    var dirs = [[2, 0], [-2, 0], [0, 2], [0, -2]];
+    while (stack.length) {
+      var cur = stack[stack.length - 1];
+      var options = dirs.filter(function (d) {
+        var nx = cur[0] + d[0], ny = cur[1] + d[1];
+        return nx > 0 && ny > 0 && nx < COLS - 1 && ny < ROWS - 1 && grid[ny][nx] === 1;
+      });
+      if (!options.length) { stack.pop(); continue; }
+      var d = options[Math.floor(rnd() * options.length)];
+      grid[cur[1] + d[1] / 2][cur[0] + d[0] / 2] = 0;
+      grid[cur[1] + d[1]][cur[0] + d[0]] = 0;
+      stack.push([cur[0] + d[0], cur[1] + d[1]]);
+    }
+    // No loops are opened on purpose: this is a tree maze with exactly
+    // one route from the family home to the destination house. Every
+    // question stone sits on that single route and blocks its tile, so
+    // the area beyond a stone is unreachable until the stone is answered
+    // correctly and vanishes, opening the road. Side branches and dead
+    // ends before a stone stay explorable while it is still closed.
+    // Stones spread far apart along the single solution route, in round
+    // order, about twelve tiles of walking apart, advancing steadily
+    // from the family home toward the destination house. Each stone is
+    // a gate: its tile cannot be stepped on while it stands, and there
+    // is no way around it to the next stone's area.
+    stones = [];
+    var solution = bfsPath(startTile, goalTile);
+    if (!solution || solution.length < 3) return;
+    var routeLen = Math.max(1, solution.length - 1);
+    for (var i = 0; i < TOTAL_ROUNDS; i++) {
+      var idx = Math.max(1, Math.min(solution.length - 2, Math.round(routeLen * (i + 1) / (TOTAL_ROUNDS + 1))));
+      var tile = solution[idx];
+      var approach = solution[idx - 1];
+      var exit = solution[idx + 1];
+      // Greeter stands beside the stone on the approach side of the
+      // gate, shifted sideways within the approach tile so the corridor
+      // itself stays clear for Sari to walk through.
+      var dirx = tile.x - approach.x, diry = tile.y - approach.y;
+      var gx = approach.x * TILE + TILE / 2 + dirx * 8 - diry * 19;
+      var gy = approach.y * TILE + TILE / 2 + diry * 8 + dirx * 19;
+      stones.push({
+        tx: tile.x, ty: tile.y,
+        x: tile.x * TILE + TILE / 2, y: tile.y * TILE + TILE / 2,
+        approach: { x: approach.x, y: approach.y },
+        exit: { x: exit.x, y: exit.y },
+        gx: gx, gy: gy,
+        state: "locked", result: null
+      });
+    }
+    buildDeadEnds(solution);
+  }
+  // Trap routes, the maze way: this is a tree maze, so every side
+  // branch off the single true route is a convincing path that ends
+  // in a dead end and forces Sari to walk back. There are no trap
+  // tiles and no penalties; a wrong turning only costs the walk.
+  // The layout seed was chosen so many branches run long (eight or
+  // more tiles) before they stop, like real shortcuts that lie.
+  // A few of the longest dead ends get a decorative lantern so the
+  // end of the road feels like a place, never a reward: lanterns do
+  // not change score or trust.
+  function buildDeadEnds(solution) {
+    deadEnds = [];
+    var onRoute = {};
+    solution.forEach(function (t) { onRoute[t.x + "," + t.y] = true; });
+    function degree(x, y) {
+      var d = 0;
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(function (dd) {
+        if (grid[y + dd[1]] && grid[y + dd[1]][x + dd[0]] === 0) d++;
+      });
+      return d;
+    }
+    // Length of the branch from a dead end back to the true route.
+    function branchLength(x, y) {
+      var prev = null, cur = { x: x, y: y }, len = 0;
+      while (!onRoute[cur.x + "," + cur.y]) {
+        var next = null, count = 0;
+        [[1,0],[-1,0],[0,1],[0,-1]].forEach(function (dd) {
+          var nx = cur.x + dd[0], ny = cur.y + dd[1];
+          if (!grid[ny] || grid[ny][nx] !== 0) return;
+          if (prev && nx === prev.x && ny === prev.y) return;
+          next = { x: nx, y: ny }; count++;
+        });
+        if (count !== 1 || !next) break;
+        prev = cur; cur = next; len++;
+        if (len > COLS * ROWS) break;
+      }
+      return len;
+    }
+    for (var y = 1; y < ROWS - 1; y++) for (var x = 1; x < COLS - 1; x++) {
+      if (grid[y][x] !== 0 || degree(x, y) !== 1) continue;
+      if ((x === startTile.x && y === startTile.y) ||
+          (x === goalTile.x && y === goalTile.y)) continue;
+      deadEnds.push({ tx: x, ty: y,
+        x: x * TILE + TILE / 2, y: y * TILE + TILE / 2,
+        branch: branchLength(x, y), lantern: false });
+    }
+    // Decorative lanterns at up to eight of the longest dead ends,
+    // spread along the map. Pure decoration, no score or trust.
+    var longOnes = deadEnds.filter(function (d) { return d.branch >= 8; })
+      .sort(function (a, b) { return a.ty - b.ty; });
+    var step = Math.max(1, Math.floor(longOnes.length / 8));
+    for (var i = 0; i < longOnes.length; i += step) longOnes[i].lantern = true;
+  }
+  function stoneAt(tx, ty) {
+    for (var i = 0; i < stones.length; i++) {
+      if (stones[i].tx === tx && stones[i].ty === ty) return stones[i];
+    }
+    return null;
+  }
+  // A standing stone is a closed gate: its tile is impassable, exactly
+  // like a hedge, until it is answered correctly and vanishes.
+  function isBlockedTile(tx, ty) {
+    if (tx < 0 || ty < 0 || tx >= COLS || ty >= ROWS) return true;
+    if (grid[ty][tx] === 1) return true;
+    var st = stoneAt(tx, ty);
+    return !!(st && st.state !== "done");
+  }
+  function bfsDistances(from) {
+    var dist = {}; var queue = [from];
+    dist[from.x + "," + from.y] = 0;
+    while (queue.length) {
+      var cur = queue.shift();
+      var d0 = dist[cur.x + "," + cur.y];
+      var ns = [[1,0],[-1,0],[0,1],[0,-1]];
+      for (var i = 0; i < 4; i++) {
+        var nx = cur.x + ns[i][0], ny = cur.y + ns[i][1];
+        if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS) continue;
+        if (isBlockedTile(nx, ny) || dist[nx + "," + ny] !== undefined) continue;
+        dist[nx + "," + ny] = d0 + 1;
+        queue.push({ x: nx, y: ny });
+      }
+    }
+    return dist;
+  }
+  function bfsPath(from, to) {
+    var key = function (x, y) { return x + "," + y; };
+    var prev = {}; var seen = {}; var queue = [from];
+    seen[key(from.x, from.y)] = true;
+    while (queue.length) {
+      var cur = queue.shift();
+      if (cur.x === to.x && cur.y === to.y) break;
+      var ns = [[1,0],[-1,0],[0,1],[0,-1]];
+      for (var i = 0; i < 4; i++) {
+        var nx = cur.x + ns[i][0], ny = cur.y + ns[i][1];
+        if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS) continue;
+        if (isBlockedTile(nx, ny) || seen[key(nx, ny)]) continue;
+        seen[key(nx, ny)] = true;
+        prev[key(nx, ny)] = cur;
+        queue.push({ x: nx, y: ny });
+      }
+    }
+    if (!seen[key(to.x, to.y)]) return [from];
+    var path = []; var node = to;
+    while (node) { path.unshift(node); node = prev[key(node.x, node.y)]; }
+    return path;
+  }
+  function isWallAt(px, py) {
+    var tx = Math.floor(px / TILE), ty = Math.floor(py / TILE);
+    return isBlockedTile(tx, ty);
+  }
+  function collides(x, y, r) {
+    return isWallAt(x - r, y - r) || isWallAt(x + r, y - r) ||
+           isWallAt(x - r, y + r) || isWallAt(x + r, y + r) ||
+           isWallAt(x, y - r) || isWallAt(x, y + r) ||
+           isWallAt(x - r, y) || isWallAt(x + r, y);
+  }
+
+  /* ---- Prerendered scenery ---- */
+  var ZONES = [
+    { grass: "#7ec850", grass2: "#6db844", hedge: "#2e7d32", hedgeHi: "#43a047", hedgeLo: "#1b5e20", path: "#e8cf9f", pathEdge: "#d9bc7f" },
+    { grass: "#8fbf4d", grass2: "#7cab40", hedge: "#33691e", hedgeHi: "#558b2f", hedgeLo: "#1b4d14", path: "#eccd8f", pathEdge: "#dcb26e" },
+    { grass: "#2c4a6b", grass2: "#24405e", hedge: "#14342a", hedgeHi: "#1e4d3a", hedgeLo: "#0a241c", path: "#8a7a5c", pathEdge: "#6f6249" }
+  ];
+  function zoneOf(ty) { return ty < ROWS / 3 ? 0 : ty < ROWS * 2 / 3 ? 1 : 2; }
+  // Gradual day palette: colours blend row by row across the morning /
+  // afternoon / night boundaries instead of switching in one hard line.
+  function hexRgb(h) {
+    return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  }
+  function blendHex(a, b, t) {
+    var ca = hexRgb(a), cb = hexRgb(b);
+    return "rgb(" + ca.map(function (v, i) {
+      return Math.round(v + (cb[i] - v) * t);
+    }).join(",") + ")";
+  }
+  function smooth01(v) { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }
+  var paletteCache = {};
+  function paletteAt(ty) {
+    if (paletteCache[ty]) return paletteCache[ty];
+    var t = ty / (ROWS - 1);
+    var a = ZONES[0], b = ZONES[1], mix;
+    if (t < 0.5) { mix = smooth01((t - 0.24) / 0.2); }
+    else { a = ZONES[1]; b = ZONES[2]; mix = smooth01((t - 0.56) / 0.2); }
+    var out = {};
+    Object.keys(a).forEach(function (k) { out[k] = blendHex(a[k], b[k], mix); });
+    paletteCache[ty] = out;
+    return out;
+  }
+  var scenery = null, lampTiles = [];
+  function prerender() {
+    scenery = document.createElement("canvas");
+    scenery.width = WORLD_W; scenery.height = WORLD_H;
+    var c = scenery.getContext("2d");
+    lampTiles = [];
+    var x, y, z, px, py;
+    for (y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) {
+      z = paletteAt(y); px = x * TILE; py = y * TILE;
+      c.fillStyle = hash2(x, y) > 0.5 ? z.grass : z.grass2;
+      c.fillRect(px, py, TILE, TILE);
+    }
+    // Dirt paths
+    for (y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) {
+      if (grid[y][x] !== 0) continue;
+      z = paletteAt(y); px = x * TILE; py = y * TILE;
+      c.fillStyle = z.pathEdge;
+      roundRect(c, px + 2, py + 2, TILE - 4, TILE - 4, 14); c.fill();
+      c.fillStyle = z.path;
+      roundRect(c, px + 6, py + 6, TILE - 12, TILE - 12, 11); c.fill();
+      for (var s = 0; s < 7; s++) {
+        c.fillStyle = "rgba(120,90,40,.18)";
+        c.beginPath();
+        c.arc(px + 10 + hash2(x * 7 + s, y) * (TILE - 20), py + 10 + hash2(x, y * 7 + s) * (TILE - 20), 2.2, 0, 7);
+        c.fill();
+      }
+      // Flowers at path edges
+      if (hash2(x * 3, y * 5) > 0.72) {
+        var cols = ["#f472b6", "#facc15", "#ffffff", "#fb923c"];
+        for (var f = 0; f < 4; f++) {
+          c.fillStyle = cols[Math.floor(hash2(x + f, y - f) * 4)];
+          c.beginPath();
+          c.arc(px + 8 + hash2(x * 11 + f, y) * 14, py + 8 + hash2(x, y * 11 + f) * (TILE - 16), 3, 0, 7);
+          c.fill();
+        }
+      }
+      if (zoneOf(y) === 2 && hash2(x * 13, y * 17) > 0.86) lampTiles.push({ x: px + TILE - 12, y: py + 14 });
+    }
+    // Hedge walls: layered leafy blobs with soft shadow
+    for (y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) {
+      if (grid[y][x] !== 1) continue;
+      z = paletteAt(y); px = x * TILE; py = y * TILE;
+      c.fillStyle = "rgba(0,0,0,.20)";
+      roundRect(c, px + 3, py + 8, TILE - 4, TILE - 4, 16); c.fill();
+      c.fillStyle = z.hedgeLo;
+      roundRect(c, px + 1, py + 3, TILE - 2, TILE - 2, 16); c.fill();
+      for (var b = 0; b < 9; b++) {
+        var bx = px + 12 + hash2(x * 19 + b, y * 3) * (TILE - 24);
+        var by = py + 12 + hash2(x * 3, y * 19 + b) * (TILE - 24);
+        var br = 13 + hash2(x + b, y + b) * 10;
+        c.fillStyle = b % 3 === 0 ? z.hedgeHi : z.hedge;
+        c.beginPath(); c.arc(bx, by, br, 0, 7); c.fill();
+      }
+      c.fillStyle = "rgba(255,255,255,.13)";
+      c.beginPath(); c.arc(px + TILE * 0.34, py + TILE * 0.3, 13, 0, 7); c.fill();
+      // Occasional tree rising from the hedge
+      if (hash2(x * 23, y * 29) > 0.93) {
+        c.fillStyle = "#6d4c2f";
+        c.fillRect(px + TILE / 2 - 4, py + TILE / 2 - 6, 8, 22);
+        c.fillStyle = z.hedgeHi;
+        c.beginPath(); c.arc(px + TILE / 2, py + TILE / 2 - 18, 24, 0, 7); c.fill();
+        c.fillStyle = z.hedge;
+        c.beginPath(); c.arc(px + TILE / 2 - 14, py + TILE / 2 - 8, 16, 0, 7); c.fill();
+        c.beginPath(); c.arc(px + TILE / 2 + 15, py + TILE / 2 - 9, 15, 0, 7); c.fill();
+      }
+    }
+  }
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  /* ================= Game state ================= */
+  var canvas = $("mazeCanvas");
+  var ctx = canvas.getContext("2d");
+  var view = { w: 0, h: 0, dpr: 1, zoom: 1 };
+  var cam = { x: 0, y: 0 };
+  var camManual = false; // true after the map is dragged; camera stops following Sari
+  var camGoal = { x: 0, y: 0 }; // manual camera target from dragging
+  var dragState = null; // finger/mouse drag currently running on the canvas
+  var player = { x: 0, y: 0, r: 17, angle: Math.PI / 2, moving: false, phase: 0 };
+  var keys = {};
+  var pathQueue = [];
+  var stuckTimer = 0, stuckX = 0, stuckY = 0;
+  var screen = "start"; // start | play | event | result
+  var speedBoost = 1;
+  var stonesDone = 0;
+  var dust = [];
+  var floaters = [];
+  var vanishing = []; // stones that opened and are dissolving into leaves
+  var stepTimer = 0;
+  var dustTimer = 0;
+  var objectiveUntil = 0; // opening objective ribbon shows once, about four seconds
+  var objectiveShown = false; // already shown in the current game
+
+  function resize() {
+    view.dpr = Math.min(2, window.devicePixelRatio || 1);
+    view.w = window.innerWidth; view.h = window.innerHeight;
+    canvas.width = Math.round(view.w * view.dpr);
+    canvas.height = Math.round(view.h * view.dpr);
+    // Higher camera (Muiz's order): zoomed out about 20% from the
+    // original framing so more of the maze ahead is visible.
+    view.zoom = Math.max(0.58, Math.min(1.08, view.w / (9 * TILE), view.h / (11 * TILE) + 0.3));
+  }
+  window.addEventListener("resize", resize);
+
+  // Same camera bounds as the Sari-following camera, so a dragged map
+  // stops at the maze edge instead of getting lost in empty space.
+  function clampCam(x, y) {
+    var viewW = view.w / view.zoom, viewH = view.h / view.zoom;
+    var cx = WORLD_W < viewW ? WORLD_W / 2
+      : Math.max(viewW / 2, Math.min(WORLD_W - viewW / 2, x));
+    var cy = WORLD_H < viewH ? WORLD_H / 2
+      : Math.max(viewH / 2 - 96 / view.zoom, Math.min(WORLD_H - viewH / 2, y));
+    return { x: cx, y: cy };
+  }
+  function followSariAgain() { camManual = false; }
+
+  function shuffled(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function buildOrder() {
+    if (playCount === 0) return ROUNDS.map(function (_, i) { return i; });
+    var phases = ["morning", "midday", "night"];
+    var result = [];
+    phases.forEach(function (phase) {
+      var idx = [];
+      ROUNDS.forEach(function (r, i) { if (r.phaseKey === phase) idx.push(i); });
+      if (phase === "night") {
+        var finale = ROUNDS.length - 1;
+        idx = idx.filter(function (i) { return i !== finale; });
+        result = result.concat(shuffled(idx), [finale]);
+      } else {
+        result = result.concat(shuffled(idx));
+      }
+    });
+    return result;
+  }
+
+
+  /* Muiz's order: the game always starts from score zero and the
+     first stone. A previous game's score and progress are never
+     reused, and old saves on the player's phone are cleared every
+     time the page opens so nothing carries over. */
+  var SAVE_KEY = "familyGuardMazeProgressV1";
+  var BEST_KEY = "familyGuardMazeBestV1";
+  function storageRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { /* storage unavailable */ }
+  }
+  function clearOldSaves() {
+    storageRemove(SAVE_KEY);
+    storageRemove(BEST_KEY);
+  }
+  function bestScore() { return 0; }
+  function recordBest() { clearOldSaves(); }
+  function saveProgress() { clearOldSaves(); }
+  function savedProgress() { return null; }
+  function refreshSaveUi() {
+    clearOldSaves();
+    var hint = $("desktopHint");
+    if (hint) hint.textContent = EXTRA[lang].desktopHint;
+  }
+  function continueGame() { startGame(); }
+  function deleteSaved() { clearOldSaves(); refreshSaveUi(); }
+  clearOldSaves();
+  function resetRun() {
+    order = buildOrder();
+    roundIndex = 0; score = 0; trust = 70;
+    correctCount = 0; evidenceTotal = 0; stonesDone = 0;
+    dust = []; floaters = []; vanishing = []; objectiveUntil = 0; objectiveShown = false;
+    trustHitZero = false; speedBoost = 1;
+    roundZero = false; pendingRoundZero = false; pendingRoundAttempted = false; pendingResume = null;
+    decisionAttempts = 0; responseAttempts = 0; roundScoreParts = []; roundScoreTotal = 0;
+    stones.forEach(function (s, i) { s.state = i === 0 ? "next" : "locked"; s.result = null; });
+    player.x = startTile.x * TILE + TILE / 2;
+    player.y = startTile.y * TILE + TILE / 2;
+    player.angle = Math.PI / 2; player.moving = false; player.vx = 0; player.vy = 0;
+    pathQueue = []; keys = {};
+    cam.x = player.x; cam.y = player.y;
+    camGoal.x = cam.x; camGoal.y = cam.y; camManual = false; dragState = null;
+    updateHud();
+  }
+  function startGame() {
+    stopVoiceAudio();
+    startMusic();
+    clickSound();
+    clearOldSaves();
+    resetRun();
+    playCount++;
+    screen = "play";
+    updateMusicLevel();
+    $("startScreen").classList.add("hidden");
+    $("resultScreen").classList.add("hidden");
+    $("eventScreen").classList.add("hidden");
+    // Show the opening objective ribbon once, at the start of this game.
+    objectiveShown = true;
+    objectiveUntil = performance.now() + 4000;
+    $("objectiveBar").classList.remove("objective-hidden");
+    updateHud();
+  }
+  function objectiveTarget() {
+    if (stonesDone < TOTAL_ROUNDS) return stones[roundIndex];
+    return { x: goalTile.x * TILE + TILE / 2, y: goalTile.y * TILE + TILE / 2 };
+  }
+  function updateObjective() {
+    var bar = $("objectiveBar");
+    if (objectiveShown && performance.now() < objectiveUntil) {
+      bar.textContent = EXTRA[lang].objectiveStart;
+      bar.classList.remove("objective-hidden");
+    } else {
+      // After showing once at the start, the ribbon never returns
+      // during this game, not after a stone or a closed panel.
+      bar.classList.add("objective-hidden");
+    }
+  }
+  function pendingRoundPoints() {
+    if (!answered || !lastDecisionCorrect || responseChosen >= 0 || roundZero || decisionAttempts !== 1) return 0;
+    return 100 + checkedCount * 25 + 75 + 50;
+  }
+  function updateHud() {
+    var u = ui();
+    $("hudTitle").textContent = u.title;
+    $("scoreLabel").textContent = u.score;
+    $("scoreValue").textContent = score;
+    var pending = pendingRoundPoints();
+    var pendingEl = $("pendingScore");
+    var zeroPending = answered && lastDecisionCorrect && responseChosen < 0 && roundZero;
+    pendingEl.textContent = pending > 0 ? u.pendingScore(pending)
+      : zeroPending ? u.pendingScore(0) : "";
+    pendingEl.classList.toggle("show", pending > 0 || zeroPending);
+    $("trustValue").textContent = trust + "%";
+    $("trustFill").style.width = trust + "%";
+    $("doneLabel").textContent = u.doneLabel;
+    $("doneValue").textContent = stonesDone + " / " + TOTAL_ROUNDS;
+    var skipBtn = $("skipBtn");
+    skipBtn.textContent = stonesDone >= TOTAL_ROUNDS ? EXTRA[lang].skipHome : EXTRA[lang].skip;
+    skipBtn.classList.toggle("hidden", screen !== "play");
+    var phaseKey = stonesDone >= TOTAL_ROUNDS ? "night" : currentRound().phaseKey;
+    $("phasePill").textContent = PHASES[phaseKey][lang];
+    var dirs = { up: "Up", left: "Left", right: "Right", down: "Down" };
+    Array.prototype.forEach.call(document.querySelectorAll(".dpad button"), function (btn) {
+      btn.setAttribute("aria-label", dirs[btn.getAttribute("data-dir")] || "");
+    });
+    $("dpad").setAttribute("aria-label", "Direction buttons");
+    $("mazeCanvas").setAttribute("aria-label", "Family Guard maze");
+    updateObjective();
+  }
+  function renderStaticTexts() {
+    var u = ui();
+    document.documentElement.lang = lang;
+    $("eyebrowText").textContent = u.eyebrow;
+    $("heroTitle").textContent = u.heroTitle;
+    $("heroLead").textContent = u.heroLead;
+    $("step1Title").textContent = u.step1Title; $("step1Text").textContent = u.step1Text;
+    $("step2Title").textContent = u.step2Title; $("step2Text").textContent = u.step2Text;
+    $("step3Title").textContent = u.step3Title; $("step3Text").textContent = u.step3Text;
+    $("startBtn").textContent = u.start;
+    $("footerText").textContent = u.footer;
+    $("footerText2").textContent = u.footer;
+    $("resultTitle").textContent = u.resultTitle;
+    $("correctLabel").textContent = u.correctLabel;
+    $("evidenceLabel").textContent = u.evidenceLabel;
+    $("finalTrustLabel").textContent = u.finalTrustLabel;
+    $("nativeShareBtn").textContent = u.nativeShare;
+    $("downloadBtn").textContent = u.download;
+    $("copyBtn").textContent = u.copy;
+    $("shareLink").textContent = u.share;
+    $("againBtn").textContent = u.again;
+    $("safeBtn").textContent = u.safe;
+    $("scamBtn").textContent = u.scam;
+    $("keyboardHint").textContent = u.keyboardHint;
+    refreshSaveUi();
+    updateHud();
+    if (screen === "event") renderRound(false, true);
+    if (screen === "result") renderResult();
+  }
+  function updateSoundButton() {
+    $("soundBtn").textContent = soundOn ? "🔊" : "🔇";
+    $("soundBtn").setAttribute("aria-pressed", soundOn ? "true" : "false");
+    $("soundBtn").setAttribute("aria-label", (soundOn ? "Sound on" : "Sound off"));
+  }
+
+  /* ================= Event panel (shared round flow) ================= */
+  function hotspotButton(evidenceIndex, label) {
+    var isChecked = !!checked[evidenceIndex];
+    return '<button type="button" class="hotspot' + (isChecked ? ' checked' : '') + '" data-hotspot="' + evidenceIndex + '" aria-label="' + label + '"' + (answered ? ' disabled' : '') + '>' + (isChecked ? '✓' : '?') + '</button>';
+  }
+  function stageIndex() {
+    if (feedbackMode === "complete") return 3;
+    if (feedbackMode === "decisionWrong") return 1;
+    if (!answered) return checkedCount >= 2 ? 1 : 0;
+    return 2;
+  }
+  /* ---- Typing effect: the sender's message appears letter by letter.
+     Evidence and decision controls stay usable while it types, and a tap
+     anywhere on the panel completes the text instantly. ---- */
+  function collectTypingNodes() {
+    var area = $("chatArea");
+    var wraps = [], segs = [];
+    Array.prototype.forEach.call(area.children, function (wrap) {
+      var info = { el: wrap, start: 0, end: 0 };
+      wraps.push(info);
+      var walker = document.createTreeWalker(wrap, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) {
+        var p = node.parentElement;
+        if (!p) continue;
+        // Empty nodes stay in the list: they are message text that has
+        // not been typed yet, and dropping them would shift the order.
+        if (p.closest(".time, .wave, .qr, svg, audio, button, .transcript strong, .voice-card > strong")) continue;
+        segs.push({ node: node, wrap: info, start: 0, end: 0 });
+      }
+    });
+    return { wraps: wraps, segs: segs };
+  }
+  function typingLayout() {
+    var found = collectTypingNodes();
+    var pos = 0;
+    found.segs.forEach(function (seg, i) {
+      seg.full = typingFulls[i] || [];
+      seg.start = pos;
+      pos += seg.full.length;
+      seg.end = pos;
+      if (seg.wrap.start === 0 && seg.start > 0 && !seg.wrap.seen) seg.wrap.start = seg.start;
+      seg.wrap.seen = true;
+      seg.wrap.end = seg.end;
+    });
+    // Wraps without typeable text (for example the video card) appear
+    // when typing reaches their position in the sequence.
+    var running = 0;
+    found.wraps.forEach(function (wrap) {
+      var first = null;
+      found.segs.forEach(function (seg) { if (seg.wrap === wrap && !first) first = seg; });
+      wrap.start = first ? first.start : running;
+      if (first) running = wrap.end;
+    });
+    return found;
+  }
+  function applyTyping(layout) {
+    var shown = Math.floor(typingShown);
+    layout.segs.forEach(function (seg) {
+      var n = Math.max(0, Math.min(seg.full.length, shown - seg.start));
+      seg.node.nodeValue = seg.full.slice(0, n).join("");
+    });
+    layout.wraps.forEach(function (wrap) {
+      wrap.el.classList.toggle("waiting", shown < wrap.start);
+    });
+    // A bubble's timestamp appears once its text has finished typing.
+    Array.prototype.forEach.call($("chatArea").querySelectorAll(".bubble .time"), function (timeEl) {
+      var bubble = timeEl.parentElement;
+      var end = 0;
+      layout.segs.forEach(function (seg) {
+        if (bubble.contains(seg.node)) end = Math.max(end, seg.end);
+      });
+      timeEl.style.visibility = shown >= end ? "" : "hidden";
+    });
+    var oldCaret = $("chatArea").querySelector(".typing-caret");
+    if (oldCaret) oldCaret.remove();
+    if (shown < typingTotal) {
+      var current = null;
+      layout.segs.forEach(function (seg) { if (!current && shown < seg.end) current = seg; });
+      if (current && current.node.parentNode) {
+        var caret = document.createElement("span");
+        caret.className = "typing-caret";
+        caret.setAttribute("aria-hidden", "true");
+        current.node.parentNode.insertBefore(caret, current.node.nextSibling);
+      }
+    }
+  }
+  function stopTypingTimer() {
+    if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
+  }
+  function startTypingTimer() {
+    if (typingTimer || reducedMotion) return;
+    typingLastTick = performance.now();
+    typingTimer = setInterval(function () {
+      var now = performance.now();
+      var dt = (now - typingLastTick) / 1000;
+      typingLastTick = now;
+      if (now < typingPauseUntil) return;
+      var layout = typingLayout();
+      var target = typingShown + TYPING_RATE * dt;
+      // A short pause before the next message block starts typing.
+      for (var i = 0; i < layout.wraps.length; i++) {
+        var boundary = layout.wraps[i].start;
+        if (boundary > 0 && boundary < typingTotal &&
+            typingShown < boundary && target >= boundary) {
+          target = boundary;
+          typingPauseUntil = now + 380;
+          break;
+        }
+      }
+      typingShown = Math.min(typingTotal, target);
+      applyTyping(layout);
+      if (typingShown >= typingTotal) stopTypingTimer();
+    }, 40);
+  }
+  function setupTyping() {
+    var key = roundIndex + "|" + lang;
+    if (key !== typingKey) {
+      // A new stone, or a language switch mid-typing: capture the fresh
+      // full text and type it from the start in the current language.
+      typingKey = key;
+      typingFulls = collectTypingNodes().segs.map(function (seg) {
+        return Array.from(seg.node.nodeValue);
+      });
+      typingTotal = typingFulls.reduce(function (sum, full) { return sum + full.length; }, 0);
+      typingShown = typingTotal; // full message at once: typing growth must never move buttons under a finger
+      typingPauseUntil = 0;
+    }
+    applyTyping(typingLayout());
+    if (typingShown < typingTotal) startTypingTimer();
+    else stopTypingTimer();
+  }
+  function completeTyping() {
+    if (typingShown >= typingTotal) return;
+    typingShown = typingTotal;
+    stopTypingTimer();
+    if (screen === "event") applyTyping(typingLayout());
+  }
+  function stopVoiceAudio() {
+    // The voice-note rounds (12 and 13) use a native <audio> element
+    // inside the panel. Hiding the panel or rebuilding it does not
+    // silence a playing element, so every step change pauses it and
+    // returns it to the start, ready to be played again from 0:00.
+    Array.prototype.forEach.call(document.querySelectorAll("audio"), function (a) {
+      try { a.pause(); a.currentTime = 0; } catch (e) {}
+    });
+  }
+  function openEvent() {
+    stopVoiceAudio();
+    screen = "event";
+    updateMusicLevel();
+    checked = {}; checkedCount = 0; answered = false;
+    responseChosen = -1; lastDecisionCorrect = false; lastDecisionChoseScam = null;
+    lastResponseCorrect = false; lastPerfect = false; lastEvidenceIndex = -1;
+    decisionAttempts = 0; responseAttempts = 0; feedbackMode = "";
+    roundScoreParts = []; roundScoreTotal = 0;
+    // A round already marked zero by an actual wrong first attempt
+    // stays zero when resumed. Merely interrupting a round (reload,
+    // tab discarded) never zeroes it: a correct answer after resuming
+    // must not be judged wrong.
+    roundZero = pendingRoundZero;
+    pendingRoundZero = false; pendingRoundAttempted = false;
+    if (pendingResume) {
+      var rs = pendingResume; pendingResume = null;
+      if (rs.roundZero) roundZero = true;
+      if (Array.isArray(rs.checked)) {
+        rs.checked.forEach(function (c, i) { if (c) checked[i] = true; });
+        checkedCount = Math.max(0, Math.min(3, rs.checkedCount || 0));
+      }
+      decisionAttempts = rs.decisionAttempts || 0;
+      responseAttempts = rs.responseAttempts || 0;
+      if (rs.decisionFirstCorrect && rs.answered) {
+        answered = true; lastDecisionCorrect = true;
+        lastDecisionChoseScam = !!rs.choseScam; roundZero = false;
+      }
+    }
+    typingKey = ""; // a newly opened stone types its message from the start
+    armDecisionGuard(450);
+    $("eventScreen").classList.remove("hidden");
+    renderRound(false);
+    var card = document.querySelector("#eventScreen .card");
+    if (card) card.scrollTop = 0;
+  }
+  function renderRound(reset, preserveAudio) {
+    var u = ui(); var r = currentRound(); var stage = stageIndex();
+    var oldAudio = document.querySelector("#chatArea audio");
+    // Only a same-step re-render (checking evidence, switching
+    // language) keeps the voice note playing. Moving to a new step
+    // -- decision, response, retry, next round -- stops it and the
+    // rebuilt player starts paused at 0:00.
+    var audioState = (preserveAudio && oldAudio)
+      ? { t: oldAudio.currentTime, playing: !oldAudio.paused } : null;
+    if (oldAudio && !preserveAudio) {
+      try { oldAudio.pause(); oldAudio.currentTime = 0; } catch (e) {}
+    }
+    $("phaseLabel").textContent = PHASES[r.phaseKey][lang] + " • " + u.round + " " + (roundIndex + 1) + " / " + TOTAL_ROUNDS;
+    var face = $("senderFace");
+    face.className = "sender-face " + r.phaseKey;
+    $("senderFaceIcon").textContent = r.avatar;
+    $("senderMood").textContent = feedbackMode === "decisionWrong" ? (r.isScam ? "😏" : "🙂") :
+      feedbackMode === "responseWrong" ? "🤔" :
+      feedbackMode === "complete" ? "😲" :
+      !answered ? "💬" : "⏳";
+    $("roundTitle").textContent = r.title[lang];
+    $("recipientText").textContent = r.recipient[lang];
+    $("ownerBadge").textContent = "📱 " + recipientOf(roundIndex) + "'s phone";
+    $("stepTrack").innerHTML = u.stepChips.map(function (label, i) {
+      var cls = i < stage ? "done" : (i === stage ? "active" : "");
+      return '<span class="step-chip ' + cls + '">' + label + '</span>';
+    }).join("");
+    $("instructionText").textContent =
+      stage === 0 ? u.instruction : stage === 1 ? u.instructionDecide : u.instructionRespond;
+    var appbar = $("appbar");
+    appbar.className = "appbar " + r.appClass;
+    appbar.innerHTML =
+      '<div class="avatar" aria-hidden="true">' + r.avatar + '</div>' +
+      '<div><strong>' + r.sender[lang] + '</strong><span>' + r.meta[lang] + '</span></div>' +
+      hotspotButton(0, u.evidence(1) + ": " + r.evidence[0].label[lang]);
+    $("chatArea").innerHTML = r.blocks.map(function (block) {
+      var evIndex = block.evidenceIndex;
+      var hotspot = evIndex === 0 ? "" : hotspotButton(evIndex, u.evidence(evIndex + 1) + ": " + r.evidence[evIndex].label[lang]);
+      return '<div class="evidence-wrap">' + block.html[lang] + hotspot + '</div>';
+    }).join("");
+    var newAudio = document.querySelector("#chatArea audio");
+    if (newAudio && audioState && audioState.t > 0) {
+      newAudio.currentTime = audioState.t;
+      if (audioState.playing) { var p = newAudio.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+    setupTyping();
+    $("progressDots").innerHTML = ROUNDS.map(function (_, i) {
+      var cls = i < roundIndex ? "done" : (i === roundIndex ? "current" : "");
+      return '<span class="dot ' + cls + '"></span>';
+    }).join("");
+    $("evidenceList").innerHTML = r.evidence.map(function (ev, i) {
+      return '<button type="button" class="evidence-btn' + (checked[i] ? ' checked' : '') + '" data-evidence="' + i + '" aria-pressed="' + (checked[i] ? 'true' : 'false') + '"' + (answered ? ' disabled' : '') + '>' +
+        '<span aria-hidden="true">' + (checked[i] ? '✅' : '🔎') + '</span>' +
+        '<span>' + u.evidence(i + 1) + ': ' + ev.label[lang] + '</span></button>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-evidence], [data-hotspot]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = btn.getAttribute("data-evidence");
+        if (idx === null) idx = btn.getAttribute("data-hotspot");
+        checkEvidence(Number(idx));
+      });
+    });
+    var note = $("evidenceNote");
+    if (lastEvidenceIndex >= 0) {
+      note.textContent = r.evidence[lastEvidenceIndex].note[lang];
+      note.className = "evidence-note show";
+    } else { note.textContent = ""; note.className = "evidence-note"; }
+    updateDecisionLock();
+    renderResponse();
+    if (feedbackMode) showFeedback();
+    else { $("feedbackBox").className = "feedback"; $("feedbackTitle").textContent = ""; $("feedbackScore").textContent = ""; }
+    updateHud();
+  }
+  function checkEvidence(i) {
+    if (answered) return;
+    completeTyping();
+    clickSound();
+    if (!checked[i]) { checked[i] = true; checkedCount++; evidenceTotal++; }
+    lastEvidenceIndex = i;
+    saveProgress();
+    // The tap that unlocks Safe/Scam must not fall through onto them.
+    if (checkedCount >= 2) armDecisionGuard(500);
+    renderRound(false, true);
+  }
+  function updateDecisionLock() {
+    // Once the decision is recorded (the response step, and the feedback
+    // after it), the two big Safe/Scam buttons leave the panel entirely
+    // and a one-line locked summary takes their place, so nothing on
+    // screen looks pressable when it is not. While deciding, the big
+    // buttons show, with the reason they cannot be pressed yet written
+    // right under them until enough clues are checked.
+    var decided = answered && lastDecisionChoseScam !== null;
+    $("decisionsBox").classList.toggle("hidden", decided);
+    var summary = $("decisionSummary");
+    summary.classList.toggle("hidden", !decided);
+    if (decided) {
+      summary.className = "decision-summary " + (feedbackMode === "decisionWrong" ? "wrong" : "correct");
+      summary.innerHTML = "";
+      var text = document.createElement("span");
+      text.textContent = ui().decisionSummary(lastDecisionChoseScam, feedbackMode === "decisionWrong");
+      var arrow = document.createElement("span");
+      arrow.className = "summary-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "";
+      summary.appendChild(text);
+      summary.appendChild(arrow);
+    }
+    var unlocked = checkedCount >= 2 && !answered;
+    $("safeBtn").disabled = !unlocked;
+    $("scamBtn").disabled = !unlocked;
+    $("lockNote").textContent = answered ? "" : (checkedCount >= 2 ? ui().unlocked : ui().locked(checkedCount));
+  }
+  function applyTrust(delta) {
+    trust = Math.max(0, Math.min(100, trust + delta));
+    if (trust === 0) trustHitZero = true;
+  }
+  function decide(choseScam, ev) {
+    if (answered || checkedCount < 2 || performance.now() < decisionGuardUntil) return;
+    completeTyping();
+    clickSound();
+    answered = true;
+    if (ev && typeof ev.clientX === "number") lastDecisionTap = { x: ev.clientX, y: ev.clientY };
+    decisionAttempts++;
+    var r = currentRound();
+    lastDecisionChoseScam = choseScam;
+    lastDecisionCorrect = choseScam === r.isScam;
+    if (lastDecisionCorrect) {
+      // Points are held until the response is also right on its first
+      // attempt. Only a fully first-try round is paid, exactly once.
+      if (decisionAttempts === 1) { correctCount++; applyTrust(2); }
+      roundScoreParts = roundZero ? [{ k: "zero" }] : [];
+      roundScoreTotal = 0;
+      saveProgress();
+      // The first response button appears exactly where the decision
+      // button was tapped. Ignore taps briefly so a double-tap or a
+      // tap during panel reflow is never recorded as a wrong response.
+      armResponseGuard(850);
+      renderRound(false);
+      $("responseBox").scrollIntoView({ behavior: "auto", block: "nearest" });
+    } else {
+      // Muiz's rule: a wrong answer does not open the stone. Show the
+      // explanation, then ask the same question again.
+      // Muiz's rule: a wrong first attempt makes the whole round zero.
+      // No points are paid for this round and no points are taken from
+      // earlier rounds; the question repeats until correct.
+      roundZero = true;
+      applyTrust(-6);
+      roundScoreParts = [{ k: "zero" }];
+      roundScoreTotal = 0;
+      feedbackMode = "decisionWrong";
+      armPrimaryGuard(650);
+      saveProgress();
+      wrongSound();
+      renderRound(false);
+      $("feedbackBox").scrollIntoView({ behavior: "auto", block: "nearest" });
+    }
+  }
+  function renderResponse() {
+    var u = ui(); var r = currentRound(); var box = $("responseBox");
+    if (!answered || !lastDecisionCorrect) { box.className = "response-box"; $("pendingBanner").classList.remove("show"); return; }
+    box.className = "response-box show";
+    $("responseTitle").textContent = u.responseTitle;
+    var pendingPts = pendingRoundPoints();
+    var banner = $("pendingBanner");
+    banner.textContent = pendingPts > 0 ? u.pendingBanner(pendingPts, score, score + pendingPts) : "";
+    banner.classList.toggle("show", pendingPts > 0);
+    var heldPoints = 100 + checkedCount * 25;
+    // Once a response is chosen the held-points lead is stale (the
+    // score has moved), so it leaves instead of contradicting the HUD.
+    $("responseLead").textContent = responseChosen >= 0 ? ""
+      : roundZero ? u.responseLeadZero(score)
+      : u.responseLead(heldPoints, score, score + heldPoints + 75 + 50);
+    $("responseList").innerHTML = r.responses.map(function (resp, i) {
+      var cls = "";
+      if (responseChosen >= 0) {
+        if (i === r.correctResponse) cls = " correct";
+        else if (i === responseChosen) cls = " wrong";
+      }
+      return '<button type="button" class="response-btn' + cls + '" data-response="' + i + '"' +
+        (responseChosen >= 0 ? ' disabled' : '') + '>' + resp[lang] + '</button>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-response]"), function (btn) {
+      btn.addEventListener("click", function (ev) { chooseResponse(Number(btn.getAttribute("data-response")), ev); });
+    });
+  }
+  function chooseResponse(i, ev) {
+    if (!answered || !lastDecisionCorrect || responseChosen >= 0) return;
+    // Double-tap guard, targeted: only a tap landing on the first
+    // response button at (nearly) the exact spot of the decision tap
+    // within 850ms is treated as an accidental double-tap. A deliberate
+    // tap on any other response is accepted immediately, never silently
+    // ignored, so a correct answer is never swallowed by the guard.
+    if (performance.now() < responseGuardUntil && i === 0 && ev && lastDecisionTap &&
+        Math.hypot(ev.clientX - lastDecisionTap.x, ev.clientY - lastDecisionTap.y) < 90) return;
+    clickSound();
+    responseChosen = i;
+    responseAttempts++;
+    var r = currentRound();
+    lastResponseCorrect = i === r.correctResponse;
+    if (lastResponseCorrect) {
+      // Trust rises once per first-try round, on the decision above:
+      // +2 a round takes 70 to exactly 100 only at the final stone.
+      feedbackMode = "complete";
+      if (!roundZero && decisionAttempts === 1 && responseAttempts === 1) {
+        // The only paid case: decision and response both right on the
+        // first attempt. 100 + 25 per clue + 75 response + 50 perfect.
+        lastPerfect = true;
+        roundScoreTotal = 100 + checkedCount * 25 + 75 + 50;
+        score += roundScoreTotal;
+        roundScoreParts = [{ k: "decision" }, { k: "evidence", n: checkedCount * 25 },
+          { k: "response" }, { k: "perfect" }];
+      } else {
+        // Wrong first attempt somewhere in this round: exactly zero,
+        // however many retries it took and however it ends.
+        roundZero = true;
+        lastPerfect = false;
+        roundScoreParts = [{ k: "zero" }];
+        roundScoreTotal = 0;
+      }
+      correctSound();
+    } else {
+      roundZero = true;
+      applyTrust(-4);
+      roundScoreParts = [{ k: "zero" }];
+      roundScoreTotal = 0;
+      feedbackMode = "responseWrong";
+      wrongSound();
+    }
+    saveProgress();
+    armPrimaryGuard(650); // double-tap must not hit Try Again / Keep Walking
+    renderRound(false);
+    $("feedbackBox").scrollIntoView({ behavior: "auto", block: "nearest" });
+  }
+  function showFeedback() {
+    var u = ui(); var r = currentRound();
+    if (feedbackMode === "complete") {
+      $("feedbackTitle").textContent = u.correct + " \u2022 " + u.responseCorrect;
+    } else if (feedbackMode === "responseWrong") {
+      $("feedbackTitle").textContent = u.correct + " \u2022 " + u.responseWrong;
+    } else {
+      $("feedbackTitle").textContent = u.wrong;
+    }
+    $("reactionText").textContent = feedbackMode === "decisionWrong"
+      ? r.reactionWrong[lang] : r.reactionCorrect[lang];
+    var parts = roundScoreParts.map(function (part) {
+      if (part.k === "decision") return u.ptsDecision;
+      if (part.k === "evidence") return u.ptsEvidence(part.n);
+      if (part.k === "decisionWrong" || part.k === "zero") return u.ptsZero;
+      if (part.k === "response") return u.ptsResponse;
+      return u.ptsPerfect;
+    });
+    $("feedbackScore").textContent = u.scoreLine(parts, roundScoreTotal, score);
+    $("lessonList").innerHTML = r.lessons[lang].map(function (x) { return "<li>" + x + "</li>"; }).join("");
+    $("tipBox").textContent = u.tipLabel + r.tip[lang];
+    var note = $("retryNote");
+    if (feedbackMode === "decisionWrong") {
+      note.textContent = u.retryDecisionNote;
+      note.className = "retry-note show";
+      $("nextBtn").textContent = u.tryAgain;
+    } else if (feedbackMode === "responseWrong") {
+      note.textContent = u.retryResponseNote;
+      note.className = "retry-note show";
+      $("nextBtn").textContent = u.tryAgain;
+    } else {
+      note.textContent = "";
+      note.className = "retry-note";
+      $("nextBtn").textContent = roundIndex === TOTAL_ROUNDS - 1 ? u.finish : u.next;
+    }
+    $("feedbackBox").className = "feedback show " + (feedbackMode === "complete" ? "correct" : "wrong");
+  }
+  function retryQuestion() {
+    // The stone stays closed and pulsing as the next stone; the same
+    // question is asked again. Checked evidence stays open.
+    clickSound();
+    if (feedbackMode === "decisionWrong") {
+      answered = false;
+      lastDecisionCorrect = false;
+      lastDecisionChoseScam = null;
+      responseChosen = -1;
+      feedbackMode = "";
+      armDecisionGuard(650);
+      renderRound(false);
+      var card = document.querySelector("#eventScreen .card");
+      if (card) card.scrollTop = 0;
+      $("evidenceList").scrollIntoView({ behavior: "auto", block: "nearest" });
+    } else if (feedbackMode === "responseWrong") {
+      responseChosen = -1;
+      lastResponseCorrect = false;
+      feedbackMode = "";
+      armResponseGuard(650);
+      renderRound(false);
+      $("responseBox").scrollIntoView({ behavior: "auto", block: "nearest" });
+    }
+  }
+  function feedbackPrimary() {
+    if (performance.now() < primaryGuardUntil) return;
+    if (feedbackMode === "complete") closeEvent();
+    else if (feedbackMode) retryQuestion();
+  }
+  function closeEvent() {
+    if (feedbackMode !== "complete") return;
+    stopVoiceAudio();
+    clickSound();
+    completeTyping();
+    var stone = stones[roundIndex];
+    stone.state = "done";
+    stone.result = "correct";
+    if (!reducedMotion) {
+      vanishing.push({ x: stone.x, y: stone.y, t0: performance.now() });
+    }
+    stonesDone++;
+    decisionAttempts = 0; responseAttempts = 0;
+    roundZero = false; pendingRoundZero = false; pendingRoundAttempted = false;
+    roundScoreParts = []; roundScoreTotal = 0;
+    if (roundIndex < TOTAL_ROUNDS - 1) {
+      roundIndex++;
+      stones[roundIndex].state = "next";
+    }
+    $("eventScreen").classList.add("hidden");
+    screen = "play";
+    updateMusicLevel();
+    pathQueue = [];
+    $("srStatus").textContent = EXTRA[lang].stoneDoneStatus(stonesDone);
+    saveProgress();
+    updateHud();
+  }
+  function rankIndex() {
+    var idx = score >= 4125 ? 0 : score >= 3900 ? 1 : score >= 3000 ? 2 : score >= 1800 ? 3 : 4;
+    if (trustHitZero) idx = Math.min(4, idx + 1);
+    return idx;
+  }
+  function showResult() {
+    stopVoiceAudio();
+    recordBest();
+    storageRemove(SAVE_KEY);
+    refreshSaveUi();
+    screen = "result";
+    updateMusicLevel();
+    $("resultScreen").classList.remove("hidden");
+    renderResult();
+    updateHud();
+  }
+  function renderResult() {
+    var u = ui();
+    var rank = u.ranks[rankIndex()];
+    $("rankText").textContent = rank;
+    $("finalScore").textContent = score;
+    $("resultLead").textContent = u.resultLead(rank, trust);
+    $("correctValue").textContent = correctCount + " / " + TOTAL_ROUNDS;
+    $("evidenceValue").textContent = evidenceTotal + " / " + (TOTAL_ROUNDS * 3);
+    $("finalTrustValue").textContent = trust + "%";
+    currentShareUrl = sharePageUrl();
+    currentShareText = u.shareText(score, rank, trust);
+    var text = currentShareText + "\n" +
+      "Play and beat my score: " + currentShareUrl;
+    $("shareText").textContent = text;
+    $("shareStatus").textContent = "";
+    $("shareLink").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text);
+    drawScoreCard(rank);
+  }
+  function shareTierSlug() {
+    return ["perfect", "guardian", "protector", "rookie", "practice"][rankIndex()];
+  }
+  function sharePageUrl() {
+    return SITE_URL + "share/score-" + score + "-" + shareTierSlug() + ".html";
+  }
+  function roundedRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+  function drawScoreCard(rank) {
+    var card = $("scoreCanvas");
+    var c = card.getContext("2d");
+    var ink = "#10241a", green = "#14532d", gold = "#e09a1f";
+    c.clearRect(0, 0, 1200, 630);
+    c.fillStyle = "#faf7ef"; c.fillRect(0, 0, 1200, 630);
+    c.strokeStyle = "rgba(20,83,45,.28)"; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(72, 72); c.lineTo(1128, 72); c.stroke();
+    c.beginPath(); c.moveTo(72, 552); c.lineTo(1128, 552); c.stroke();
+    c.fillStyle = green; c.font = "700 15px system-ui, sans-serif";
+    c.fillText("F A M I L Y   G U A R D", 72, 52);
+    c.fillStyle = "#6b7a6e"; c.textAlign = "right";
+    c.fillText("A   M A Z E   A G A I N S T   S C A M S", 1128, 52);
+    c.textAlign = "left";
+    // Bounty pill, matching Muiz's chosen static Open Graph image.
+    c.fillStyle = green; roundedRect(c, 72, 96, 330, 42, 21); c.fill();
+    c.fillStyle = "#ffffff"; c.font = "800 19px system-ui, sans-serif"; c.textAlign = "center";
+    c.fillText("POIDH BOUNTY · BASE/1586", 237, 124); c.textAlign = "left";
+    // Title in the same register as the chosen image.
+    c.fillStyle = ink; c.font = "800 76px system-ui, sans-serif";
+    c.fillText("Family", 68, 220);
+    c.fillStyle = green; c.font = "italic 700 86px Georgia, serif";
+    c.fillText("Guard", 70, 302);
+    c.fillStyle = gold; c.fillRect(74, 322, 76, 5);
+    // Exact final score.
+    c.fillStyle = ink; c.font = "900 104px system-ui, sans-serif";
+    var scoreText = String(score);
+    c.fillText(scoreText, 68, 438);
+    var scoreWidth = c.measureText(scoreText).width;
+    c.fillStyle = "#6b7a6e"; c.font = "800 42px system-ui, sans-serif";
+    c.fillText("/ " + MAX_SCORE, 84 + scoreWidth, 438);
+    // Rank, shrunk only if a long title needs it.
+    var rankSize = 38;
+    c.font = "800 " + rankSize + "px system-ui, sans-serif";
+    while (c.measureText(rank).width > 620 && rankSize > 24) {
+      rankSize -= 2; c.font = "800 " + rankSize + "px system-ui, sans-serif";
+    }
+    c.fillStyle = green; c.fillText(rank, 72, 488);
+    var bonusText = "Trust " + trust + "%";
+    // Shrink the line so it never runs under Sari (x>=706).
+    var bonusSize = 27;
+    c.font = "700 " + bonusSize + "px system-ui, sans-serif";
+    while (c.measureText(bonusText).width > 620 && bonusSize > 20) {
+      bonusSize -= 1; c.font = "700 " + bonusSize + "px system-ui, sans-serif";
+    }
+    c.fillStyle = "#33463a"; c.fillText(bonusText, 72, 530);
+    // Maze motif and Sari, echoing the chosen static image.
+    var path = {"6,0":1,"5,1":1,"6,1":1,"4,2":1,"5,2":1,"6,2":1,"5,3":1,"3,4":1,"4,4":1,"2,5":1,"3,5":1,"0,6":1,"1,6":1};
+    for (var gy = 0; gy < 7; gy++) for (var gx = 0; gx < 7; gx++) {
+      var cx = 786 + gx * 52, cy = 146 + gy * 52;
+      if (path[gx + "," + gy]) {
+        c.fillStyle = "#e8d5a8"; roundedRect(c, cx - 23, cy - 23, 46, 46, 10); c.fill();
+      } else {
+        c.fillStyle = "#17663a"; c.beginPath(); c.arc(cx, cy, 21.84, 0, Math.PI * 2); c.fill();
+      }
+    }
+    c.fillStyle = "#ffcf5c"; c.strokeStyle = "#9c6408"; c.lineWidth = 3;
+    c.beginPath(); c.arc(942, 302, 30, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = "#6d4503"; c.font = "800 38px system-ui, sans-serif"; c.textAlign = "center";
+    c.fillText("?", 942, 315); c.textAlign = "left";
+    // Sari at the maze entrance.
+    c.fillStyle = "rgba(0,0,0,.18)"; c.beginPath(); c.ellipse(742, 552, 36, 8, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#7c3aed"; c.beginPath();
+    c.moveTo(710, 552); c.quadraticCurveTo(710, 500, 742, 496);
+    c.quadraticCurveTo(774, 500, 774, 552); c.closePath(); c.fill();
+    c.fillStyle = "#6d28d9"; c.beginPath(); c.ellipse(742, 478, 30, 38, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#ffd9b3"; c.beginPath(); c.arc(742, 480, 23, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#263238";
+    c.beginPath(); c.arc(734, 478, 2.6, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(750, 478, 2.6, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "#263238"; c.lineWidth = 2.5; c.lineCap = "round";
+    c.beginPath(); c.arc(742, 484, 8, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+    c.fillStyle = "#6b7a6e"; c.font = "700 16px system-ui, sans-serif";
+    c.fillText("1 5   Q U E S T I O N   S T O N E S   ·   M O R N I N G   T O   N I G H T   ", 72, 590);
+    c.fillStyle = green; c.textAlign = "right"; c.font = "700 17px system-ui, sans-serif";
+    c.fillText("poidh.xyz/base/bounty/1586", 1128, 590); c.textAlign = "left";
+  }
+  function shareScoreCard() {
+    clickSound();
+    var btn = $("nativeShareBtn");
+    var title = "Family Guard";
+    var text = currentShareText || $("shareText").textContent;
+    var url = currentShareUrl || sharePageUrl();
+    function copiedFallback() {
+      var full = text + "\n" + url;
+      function done() { $("shareStatus").textContent = ui().shareCopied; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full).then(done).catch(function () {
+          window.prompt(ui().copy, full); done();
+        });
+      } else { window.prompt(ui().copy, full); done(); }
+    }
+    function shareLinkOnly() {
+      if (navigator.share) {
+        navigator.share({ title: title, text: text, url: url }).catch(function (err) {
+          if (err && err.name === "AbortError") $("shareStatus").textContent = ui().shareCancelled;
+          else copiedFallback();
+        });
+      } else copiedFallback();
+    }
+    if (!navigator.share || !$("scoreCanvas").toBlob) { shareLinkOnly(); return; }
+    btn.disabled = true;
+    $("scoreCanvas").toBlob(function (blob) {
+      btn.disabled = false;
+      if (!blob) { shareLinkOnly(); return; }
+      var file = null;
+      try {
+        file = new File([blob], "family-guard-score-" + score + ".png", { type: "image/png" });
+      } catch (e) { file = null; }
+      var data = { title: title, text: text, url: url };
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        data.files = [file];
+        navigator.share(data).catch(function (err) {
+          if (err && err.name === "AbortError") $("shareStatus").textContent = ui().shareCancelled;
+          else shareLinkOnly();
+        });
+      } else shareLinkOnly();
+    }, "image/png");
+  }
+  function downloadCard() {
+    clickSound();
+    var a = document.createElement("a");
+    a.download = "family-guard-score.png";
+    a.href = $("scoreCanvas").toDataURL("image/png");
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function copyScore() {
+    clickSound();
+    var text = $("shareText").textContent;
+    function done() {
+      var btn = $("copyBtn");
+      btn.textContent = ui().copied;
+      btn.classList.add("copied-ok");
+      setTimeout(function () { btn.textContent = ui().copy; btn.classList.remove("copied-ok"); }, 3200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { window.prompt(ui().copy, text); });
+    } else window.prompt(ui().copy, text);
+  }
+
+  /* ================= Movement ================= */
+  function walkToTile(tx, ty) {
+    var from = { x: Math.floor(player.x / TILE), y: Math.floor(player.y / TILE) };
+    var gate = stoneAt(tx, ty);
+    if (gate && gate.state !== "done") {
+      // Walk up to the closed gate, never through it.
+      tx = gate.approach.x; ty = gate.approach.y;
+    }
+    if (grid[ty] && grid[ty][tx] === 1) {
+      // Snap to nearest open neighbour of a wall tile.
+      var found = null;
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(function (d) {
+        var nx = tx + d[0], ny = ty + d[1];
+        if (!found && grid[ny] && grid[ny][nx] === 0) found = { x: nx, y: ny };
+      });
+      if (!found) return;
+      tx = found.x; ty = found.y;
+    }
+    var path = bfsPath(from, { x: tx, y: ty });
+    pathQueue = path.slice(1).map(function (t) {
+      return { x: t.x * TILE + TILE / 2, y: t.y * TILE + TILE / 2 };
+    });
+  }
+  function goToNextEvent() {
+    if (screen !== "play") return;
+    stopVoiceAudio();
+    followSariAgain();
+    clickSound();
+    speedBoost = 1.25;
+    var target = objectiveTarget();
+    walkToTile(Math.floor(target.x / TILE), Math.floor(target.y / TILE));
+    // Only the destination house is walked into; a stone is approached
+    // up to its gate tile and opens from beside it.
+    if (stonesDone >= TOTAL_ROUNDS) pathQueue.push({ x: target.x, y: target.y });
+  }
+  function updatePlayer(dt) {
+    if (screen !== "play") { player.moving = false; player.vx = 0; player.vy = 0; return; }
+    var vx = 0, vy = 0;
+    if (keys.left) vx -= 1;
+    if (keys.right) vx += 1;
+    if (keys.up) vy -= 1;
+    if (keys.down) vy += 1;
+    var speed = 205 * speedBoost;
+    if (vx || vy) {
+      pathQueue = []; speedBoost = 1; speed = 205;
+      var len = Math.hypot(vx, vy);
+      vx = vx / len * speed; vy = vy / len * speed;
+    } else if (pathQueue.length) {
+      var target = pathQueue[0];
+      var dx = target.x - player.x, dy = target.y - player.y;
+      var dist = Math.hypot(dx, dy);
+      if (dist < (pathQueue.length > 1 ? Math.max(8, Math.min(20, speed * dt)) : 8)) { pathQueue.shift(); }
+      else { vx = dx / dist * speed; vy = dy / dist * speed; }
+      // Tight waypoint following: auto-walk passes through tile centres
+      // instead of cutting corners into the hedge.
+      // Anti-stuck: if auto-walk barely moves (corner caught on a
+      // hedge), drop the waypoint and head for the next one.
+      stuckTimer += dt;
+      if (stuckTimer > 0.6) {
+        if (Math.hypot(player.x - stuckX, player.y - stuckY) < 6 && pathQueue.length) {
+          if (pathQueue.length > 1) pathQueue.shift();
+          else { player.x = pathQueue[0].x; player.y = pathQueue[0].y; pathQueue.shift(); }
+        }
+        stuckTimer = 0; stuckX = player.x; stuckY = player.y;
+      }
+    }
+    // Smooth acceleration so Sari glides instead of snapping.
+    var blend = reducedMotion ? 1 : Math.min(1, dt * (pathQueue.length ? 18 : 10));
+    player.vx = (player.vx || 0) + (vx - (player.vx || 0)) * blend;
+    player.vy = (player.vy || 0) + (vy - (player.vy || 0)) * blend;
+    if (!vx && !vy && Math.hypot(player.vx, player.vy) < 12) { player.vx = 0; player.vy = 0; }
+    vx = player.vx; vy = player.vy;
+    player.moving = !!(vx || vy);
+    if (player.moving) {
+      player.angle = Math.atan2(vy, vx);
+      player.phase += dt * (reducedMotion ? 4 : 11) * Math.min(2, speedBoost);
+      var steps = Math.max(1, Math.ceil(Math.hypot(vx, vy) * dt / 7));
+      for (var si = 0; si < steps; si++) {
+        var nx = player.x + vx * dt / steps;
+        if (!collides(nx, player.y, player.r)) player.x = nx; else player.vx = 0;
+        var ny = player.y + vy * dt / steps;
+        if (!collides(player.x, ny, player.r)) player.y = ny; else player.vy = 0;
+      }
+      stepTimer -= dt;
+      if (stepTimer <= 0) { stepSound(); stepTimer = 0.3; }
+      if (!reducedMotion) {
+        dustTimer -= dt;
+        if (dustTimer <= 0) {
+          dustTimer = 0.13;
+          dust.push({ x: player.x + (Math.random() - 0.5) * 16, y: player.y + 20,
+                      r: 3 + Math.random() * 4, life: 1 });
+          if (dust.length > 40) dust.shift();
+        }
+      }
+    }
+    // Reach the next stone's gate: stepping onto its approach tile (or
+    // right up against the stone) opens the event. The approach tile is
+    // on the only route, so this cannot trigger from beyond the hedge.
+    if (stonesDone < TOTAL_ROUNDS) {
+      var s = stones[roundIndex];
+      var ptx = Math.floor(player.x / TILE), pty = Math.floor(player.y / TILE);
+      if ((ptx === s.approach.x && pty === s.approach.y) ||
+          Math.hypot(player.x - s.x, player.y - s.y) < 60) {
+        pathQueue = []; keys = {}; speedBoost = 1;
+        stoneSound();
+        openEvent();
+        return;
+      }
+    } else {
+      var gx = goalTile.x * TILE + TILE / 2, gy = goalTile.y * TILE + TILE / 2;
+      if (Math.hypot(player.x - gx, player.y - gy) < 56) {
+        pathQueue = []; keys = {}; speedBoost = 1;
+        correctSound();
+        showResult();
+      }
+    }
+  }
+
+  /* ================= Drawing ================= */
+  function drawHouse(c, cx, cy, scale, roof, label) {
+    c.save();
+    c.translate(cx, cy); c.scale(scale, scale);
+    c.fillStyle = "rgba(0,0,0,.22)";
+    c.beginPath(); c.ellipse(0, 30, 44, 11, 0, 0, 7); c.fill();
+    c.fillStyle = "#fff7e6";
+    roundRect(c, -36, -16, 72, 46, 6); c.fill();
+    c.fillStyle = roof;
+    c.beginPath();
+    c.moveTo(-46, -14); c.lineTo(0, -48); c.lineTo(46, -14); c.closePath(); c.fill();
+    c.fillStyle = "#8d5a2b";
+    roundRect(c, -10, 2, 20, 28, 4); c.fill();
+    c.fillStyle = "#fde68a";
+    roundRect(c, -30, -6, 14, 14, 3); c.fill();
+    roundRect(c, 16, -6, 14, 14, 3); c.fill();
+    c.strokeStyle = "#b45309"; c.lineWidth = 2;
+    c.strokeRect(-30, -6, 14, 14); c.strokeRect(16, -6, 14, 14);
+    if (label) {
+      c.font = "900 15px system-ui, sans-serif";
+      c.textAlign = "center";
+      c.fillStyle = "rgba(15,23,42,.85)";
+      var w = c.measureText(label).width + 18;
+      roundRect(c, -w / 2, -78, w, 24, 12); c.fill();
+      c.fillStyle = "#fff";
+      c.fillText(label, 0, -61);
+    }
+    c.restore();
+  }
+  function drawStartGate(c, cx, cy) {
+    c.save();
+    c.translate(cx, cy);
+    c.fillStyle = "rgba(0,0,0,.22)";
+    c.beginPath(); c.ellipse(0, 32, 48, 11, 0, 0, 7); c.fill();
+    // Posts
+    [-34, 26].forEach(function (px) {
+      c.fillStyle = "#8d5a2b";
+      roundRect(c, px, -34, 9, 66, 4); c.fill();
+      c.fillStyle = "#b45309";
+      c.beginPath(); c.arc(px + 4.5, -38, 7, 0, 7); c.fill();
+    });
+    // Arch beam
+    c.fillStyle = "#a16207";
+    roundRect(c, -44, -52, 88, 16, 8); c.fill();
+    c.fillStyle = "#facc15";
+    roundRect(c, -44, -52, 88, 6, 3); c.fill();
+    // Banner
+    c.fillStyle = "#166534";
+    roundRect(c, -34, -34, 68, 24, 8); c.fill();
+    c.strokeStyle = "#facc15"; c.lineWidth = 2.5;
+    roundRect(c, -34, -34, 68, 24, 8); c.stroke();
+    c.font = "1000 17px system-ui, sans-serif";
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillStyle = "#ffffff";
+    c.fillText("START", 0, -21);
+    // Bunting flags
+    var flagCols = ["#f472b6", "#facc15", "#38bdf8", "#4ade80", "#fb923c"];
+    for (var fi = 0; fi < 5; fi++) {
+      var fx = -30 + fi * 15;
+      c.fillStyle = flagCols[fi];
+      c.beginPath();
+      c.moveTo(fx, -8); c.lineTo(fx + 11, -8); c.lineTo(fx + 5.5, 3);
+      c.closePath(); c.fill();
+    }
+    c.restore();
+  }
+  function drawDeadEndLantern(c, d, now) {
+    // A quiet lantern and a small wooden sign at the end of a lying
+    // shortcut. Decoration only: no points, no trust, no penalty.
+    var glow = reducedMotion ? 0.5 : (Math.sin(now / 600 + d.tx * 1.7) + 1) / 2;
+    c.save();
+    c.translate(d.x - 17, d.y - 4);
+    var g = c.createRadialGradient(0, -18, 2, 0, -18, 52);
+    g.addColorStop(0, "rgba(253,224,71," + (0.35 + glow * 0.25) + ")");
+    g.addColorStop(1, "rgba(253,224,71,0)");
+    c.fillStyle = g;
+    c.beginPath(); c.arc(0, -18, 52, 0, 7); c.fill();
+    // Post
+    c.fillStyle = "#78350f";
+    c.fillRect(-3, -26, 6, 44);
+    c.fillRect(-14, -30, 28, 5);
+    // Hanging lantern
+    c.strokeStyle = "#451a03"; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(10, -25); c.lineTo(10, -16); c.stroke();
+    c.fillStyle = "#f59e0b";
+    roundRect(c, 2, -16, 16, 20, 6); c.fill();
+    c.fillStyle = "rgba(255,255,255,.75)";
+    roundRect(c, 6, -12, 8, 12, 4); c.fill();
+    c.strokeStyle = "#92400e"; c.lineWidth = 2;
+    roundRect(c, 2, -16, 16, 20, 6); c.stroke();
+    // Small sign board, blank side facing the road that lied
+    c.fillStyle = "#a16207";
+    roundRect(c, -26, -8, 20, 13, 3); c.fill();
+    c.strokeStyle = "#713f12"; c.lineWidth = 2;
+    roundRect(c, -26, -8, 20, 13, 3); c.stroke();
+    c.restore();
+  }
+  function drawStone(c, s, i, now) {
+    if (s.state === "done") return; // opened stones vanish, leaving plain path
+    var isNext = s.state === "next";
+    var bob = reducedMotion ? 0 : Math.sin(now / 380 + i) * 3;
+    c.save();
+    c.translate(s.x, s.y);
+    c.fillStyle = "rgba(0,0,0,.25)";
+    c.beginPath(); c.ellipse(0, 20, 26, 8, 0, 0, 7); c.fill();
+    if (isNext) {
+      var pulse = reducedMotion ? 0.5 : (Math.sin(now / 300) + 1) / 2;
+      c.strokeStyle = "rgba(250,204,21," + (0.45 + pulse * 0.5) + ")";
+      c.lineWidth = 5;
+      c.beginPath(); c.arc(0, -4 + bob, 34 + pulse * 7, 0, 7); c.stroke();
+      c.fillStyle = "rgba(250,204,21,.20)";
+      c.beginPath(); c.arc(0, -4 + bob, 34 + pulse * 7, 0, 7); c.fill();
+    }
+    // Rock
+    var grad = c.createLinearGradient(0, -30, 0, 24);
+    if (s.state === "locked") { grad.addColorStop(0, "#94a3b8"); grad.addColorStop(1, "#64748b"); }
+    else { grad.addColorStop(0, "#fde68a"); grad.addColorStop(1, "#d97706"); }
+    c.fillStyle = grad;
+    c.beginPath();
+    c.moveTo(-24, 20); c.lineTo(-27, -6); c.quadraticCurveTo(-26, -28, -6, -31);
+    c.lineTo(14, -29); c.quadraticCurveTo(28, -24, 27, -2); c.lineTo(23, 20);
+    c.closePath(); c.fill();
+    c.strokeStyle = "rgba(69,39,10,.45)"; c.lineWidth = 3; c.stroke();
+    c.fillStyle = "rgba(255,255,255,.35)";
+    c.beginPath(); c.ellipse(-10, -16, 11, 6, -0.5, 0, 7); c.fill();
+    c.textAlign = "center"; c.textBaseline = "middle";
+    c.font = "1000 38px system-ui, sans-serif";
+    c.fillStyle = s.state === "locked" ? "rgba(255,255,255,.65)" : "#7c2d12";
+    c.fillText("?", 0, -5 + bob);
+    if (s.state === "locked") {
+      c.font = "17px system-ui, sans-serif";
+      c.fillText("🔒", 17, 13);
+    }
+    c.font = "900 14px system-ui, sans-serif";
+    c.fillStyle = "rgba(15,23,42,.85)";
+    roundRect(c, -15, 24, 30, 20, 10); c.fill();
+    c.fillStyle = "#fff";
+    c.fillText(String(i + 1), 0, 35);
+    c.restore();
+  }
+  function drawPlayer(c, now) {
+    var bob = player.moving && !reducedMotion ? Math.abs(Math.sin(player.phase)) * 4 : 0;
+    var swing = player.moving ? Math.sin(player.phase) * 9 : 0;
+    var lookX = Math.cos(player.angle) * 3.5;
+    var lookY = Math.sin(player.angle) * 2;
+    c.save();
+    c.translate(player.x, player.y);
+    c.fillStyle = "rgba(0,0,0,.28)";
+    c.beginPath(); c.ellipse(0, 24, 20, 7, 0, 0, 7); c.fill();
+    // Feet
+    c.fillStyle = "#7c2d12";
+    c.beginPath(); c.ellipse(-8 + swing * 0.7, 22, 7, 4.5, 0, 0, 7); c.fill();
+    c.beginPath(); c.ellipse(8 - swing * 0.7, 22, 7, 4.5, 0, 0, 7); c.fill();
+    c.translate(0, -bob);
+    // Dress
+    var dress = c.createLinearGradient(0, -8, 0, 24);
+    dress.addColorStop(0, "#a855f7"); dress.addColorStop(1, "#7e22ce");
+    c.fillStyle = dress;
+    c.beginPath();
+    c.moveTo(-13, -6); c.lineTo(13, -6); c.lineTo(19, 22); c.lineTo(-19, 22);
+    c.closePath(); c.fill();
+    // Arms
+    c.strokeStyle = "#9333ea"; c.lineWidth = 8; c.lineCap = "round";
+    c.beginPath(); c.moveTo(-12, -2); c.lineTo(-19, 10 + swing); c.stroke();
+    c.beginPath(); c.moveTo(12, -2); c.lineTo(19, 10 - swing); c.stroke();
+    c.fillStyle = "#f2c79b";
+    c.beginPath(); c.arc(-19, 11 + swing, 4.5, 0, 7); c.fill();
+    c.beginPath(); c.arc(19, 11 - swing, 4.5, 0, 7); c.fill();
+    // Hijab + face
+    c.fillStyle = "#7e22ce";
+    c.beginPath(); c.arc(0, -22, 19, 0, 7); c.fill();
+    c.beginPath();
+    c.moveTo(-19, -22); c.quadraticCurveTo(-20, 2, -11, 4); c.lineTo(11, 4);
+    c.quadraticCurveTo(20, 2, 19, -22); c.closePath(); c.fill();
+    c.fillStyle = "#f6cf9f";
+    c.beginPath(); c.ellipse(lookX * 0.4, -21 + lookY * 0.4, 12.5, 13.5, 0, 0, 7); c.fill();
+    c.fillStyle = "#1f2937";
+    c.beginPath(); c.arc(-4.5 + lookX, -22 + lookY, 1.9, 0, 7); c.fill();
+    c.beginPath(); c.arc(4.5 + lookX, -22 + lookY, 1.9, 0, 7); c.fill();
+    c.strokeStyle = "#9a3412"; c.lineWidth = 2;
+    c.beginPath(); c.arc(lookX, -15 + lookY, 4.5, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+    c.fillStyle = "rgba(244,114,182,.55)";
+    c.beginPath(); c.arc(-8 + lookX, -16 + lookY, 3, 0, 7); c.fill();
+    c.beginPath(); c.arc(8 + lookX, -16 + lookY, 3, 0, 7); c.fill();
+    // Name label
+    c.font = "900 14px system-ui, sans-serif";
+    c.textAlign = "center";
+    c.fillStyle = "rgba(88,28,135,.9)";
+    roundRect(c, -24, -58, 48, 21, 10); c.fill();
+    c.fillStyle = "#fff";
+    c.fillText("Sari", 0, -43);
+    c.restore();
+  }
+  function recipientOf(stoneIndex) {
+    var r = ROUNDS[order[stoneIndex]];
+    if (!r) return "Sari";
+    var m = /(Sari|Rama|Tika|Budi)'s/.exec(r.recipient.en);
+    return m ? m[1] : "Sari";
+  }
+  function drawGreeter(c, name, x, y, now, seed) {
+    var wave = reducedMotion ? 0 : Math.sin(now / 280 + seed * 1.7) * 0.55;
+    var bob = reducedMotion ? 0 : Math.abs(Math.sin(now / 420 + seed)) * 2.5;
+    var conf = {
+      Rama: { body: "#2563eb", hair: "#d1d5db", skin: "#e8b98a" },
+      Tika: { body: "#ec4899", hair: "#3f2a1d", skin: "#f6cf9f" },
+      Budi: { body: "#0d9488", hair: "#1f2937", skin: "#eebd8f" }
+    }[name];
+    if (!conf) return;
+    c.save();
+    c.translate(x, y);
+    c.fillStyle = "rgba(0,0,0,.25)";
+    c.beginPath(); c.ellipse(0, 21, 17, 6, 0, 0, 7); c.fill();
+    c.translate(0, -bob);
+    c.fillStyle = conf.body;
+    c.beginPath();
+    c.moveTo(-11, -4); c.lineTo(11, -4); c.lineTo(16, 20); c.lineTo(-16, 20);
+    c.closePath(); c.fill();
+    // Waving arm
+    c.strokeStyle = conf.body; c.lineWidth = 7; c.lineCap = "round";
+    c.beginPath(); c.moveTo(10, 0);
+    c.lineTo(10 + Math.cos(-1.15 + wave) * 17, Math.sin(-1.15 + wave) * 17);
+    c.stroke();
+    c.fillStyle = conf.skin;
+    c.beginPath();
+    c.arc(10 + Math.cos(-1.15 + wave) * 18, Math.sin(-1.15 + wave) * 18, 4.2, 0, 7);
+    c.fill();
+    c.strokeStyle = conf.body;
+    c.beginPath(); c.moveTo(-10, 0); c.lineTo(-16, 12); c.stroke();
+    // Head and hair
+    if (name === "Tika") {
+      c.fillStyle = conf.hair;
+      roundRect(c, -14, -38, 28, 40, 13); c.fill();
+    }
+    c.fillStyle = conf.skin;
+    c.beginPath(); c.ellipse(0, -20, 12, 13, 0, 0, 7); c.fill();
+    c.fillStyle = conf.hair;
+    c.beginPath(); c.arc(0, -27, 12.5, Math.PI, 0); c.fill();
+    if (name === "Rama") {
+      c.fillStyle = "#e5e7eb";
+      c.beginPath(); c.ellipse(0, -10, 9, 7, 0, 0, 7); c.fill();
+      c.strokeStyle = "#374151"; c.lineWidth = 2;
+      c.beginPath(); c.arc(-5, -21, 4.6, 0, 7); c.stroke();
+      c.beginPath(); c.arc(5, -21, 4.6, 0, 7); c.stroke();
+    }
+    c.fillStyle = "#1f2937";
+    c.beginPath(); c.arc(-4.2, -21, 1.8, 0, 7); c.fill();
+    c.beginPath(); c.arc(4.2, -21, 1.8, 0, 7); c.fill();
+    c.strokeStyle = "#9a3412"; c.lineWidth = 2;
+    c.beginPath(); c.arc(0, -14.5, 4.2, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+    c.font = "900 13px system-ui, sans-serif";
+    c.textAlign = "center";
+    c.fillStyle = "rgba(15,23,42,.88)";
+    var w = c.measureText(name).width + 16;
+    roundRect(c, -w / 2, -60, w, 20, 10); c.fill();
+    c.fillStyle = "#fff";
+    c.fillText(name, 0, -45);
+    c.restore();
+  }
+  function draw(now) {
+    var zoom = view.zoom;
+    // Camera follows the player, clamped to the world; on wide screens the
+    // maze fills the whole viewport (no small frame, no empty backdrop).
+    var viewW = view.w / zoom, viewH = view.h / zoom;
+    var tx, ty;
+    if (camManual) {
+      var clamped = clampCam(camGoal.x, camGoal.y);
+      camGoal.x = clamped.x; camGoal.y = clamped.y;
+      tx = clamped.x; ty = clamped.y;
+    } else {
+      tx = Math.max(viewW / 2, Math.min(WORLD_W - viewW / 2, player.x));
+      // Sari sits 84 screen px below centre, so the raised camera
+      // shows more maze above/ahead of her than behind her.
+      ty = Math.max(viewH / 2 - 96 / zoom, Math.min(WORLD_H - viewH / 2, player.y - 84 / zoom));
+      if (WORLD_W < viewW) tx = WORLD_W / 2;
+      if (WORLD_H < viewH) ty = WORLD_H / 2;
+    }
+    if (reducedMotion) { cam.x = tx; cam.y = ty; }
+    else {
+      var camBlend = camManual ? 0.35 : 0.12;
+      cam.x += (tx - cam.x) * camBlend; cam.y += (ty - cam.y) * camBlend;
+    }
+
+    ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+    ctx.fillStyle = "#14532d";
+    ctx.fillRect(0, 0, view.w, view.h);
+    ctx.save();
+    ctx.translate(view.w / 2, view.h / 2);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-cam.x, -cam.y);
+    ctx.drawImage(scenery, 0, 0);
+    // Gradual day transition following the journey southward
+    var dayT = Math.max(0, Math.min(1, player.y / WORLD_H));
+    var warmA = Math.max(0, 1 - Math.abs(dayT - 0.5) * 2.4) * 0.13;
+    if (warmA > 0.005) { ctx.fillStyle = "rgba(249,115,22," + warmA + ")"; ctx.fillRect(0, 0, WORLD_W, WORLD_H); }
+    var nightA = Math.max(0, (dayT - 0.55) / 0.45) * 0.30;
+    if (nightA > 0.005) { ctx.fillStyle = "rgba(10,16,48," + nightA + ")"; ctx.fillRect(0, 0, WORLD_W, WORLD_H); }
+    // Fireflies in the night third
+    if (!reducedMotion) {
+      for (var fi = 0; fi < 46; fi++) {
+        var fx = hash2(fi * 3.1, 7.7) * WORLD_W;
+        var fy = WORLD_H * 0.66 + hash2(fi * 5.3, 2.9) * WORLD_H * 0.32;
+        if (Math.abs(fx - cam.x) > viewW / 2 + 60 || Math.abs(fy - cam.y) > viewH / 2 + 60) continue;
+        var drift = Math.sin(now / 900 + fi * 2.1) * 14;
+        var blink = Math.max(0, Math.sin(now / 520 + fi * 1.93));
+        if (blink < 0.25) continue;
+        ctx.fillStyle = "rgba(253,224,71," + (blink * 0.9) + ")";
+        ctx.beginPath(); ctx.arc(fx + drift, fy + Math.cos(now / 1100 + fi) * 9, 2.6, 0, 7); ctx.fill();
+        ctx.fillStyle = "rgba(253,224,71," + (blink * 0.22) + ")";
+        ctx.beginPath(); ctx.arc(fx + drift, fy + Math.cos(now / 1100 + fi) * 9, 8, 0, 7); ctx.fill();
+      }
+    }
+    // Lamp glow in the night third
+    lampTiles.forEach(function (lamp) {
+      if (Math.abs(lamp.x - cam.x) > viewW / 2 + 120 || Math.abs(lamp.y - cam.y) > viewH / 2 + 120) return;
+      var g = ctx.createRadialGradient(lamp.x, lamp.y, 2, lamp.x, lamp.y, 74);
+      g.addColorStop(0, "rgba(253,224,71,.55)");
+      g.addColorStop(1, "rgba(253,224,71,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(lamp.x, lamp.y, 74, 0, 7); ctx.fill();
+      ctx.fillStyle = "#334155";
+      ctx.fillRect(lamp.x - 2, lamp.y, 4, 26);
+      ctx.fillStyle = "#fde047";
+      ctx.beginPath(); ctx.arc(lamp.x, lamp.y - 3, 6, 0, 7); ctx.fill();
+    });
+    drawStartGate(ctx, startTile.x * TILE + TILE / 2, startTile.y * TILE + TILE / 2 - 14);
+    deadEnds.forEach(function (d) {
+      if (!d.lantern) return;
+      if (Math.abs(d.x - cam.x) > viewW / 2 + 90 || Math.abs(d.y - cam.y) > viewH / 2 + 90) return;
+      drawDeadEndLantern(ctx, d, now);
+    });
+    var goalPulse = reducedMotion ? 0 : Math.sin(now / 420) * 3;
+    drawHouse(ctx, goalTile.x * TILE + TILE / 2, goalTile.y * TILE + TILE / 2 - 8 + goalPulse * 0.3, 1.12, "#dc2626",
+      stonesDone >= TOTAL_ROUNDS ? "🏠 Home!" : "Destination");
+    stones.forEach(function (s, i) { drawStone(ctx, s, i, now); });
+    // Opened stones dissolve into drifting leaves, then the path is plain.
+    vanishing = vanishing.filter(function (v) { return now - v.t0 < 1100; });
+    vanishing.forEach(function (v) {
+      var t = (now - v.t0) / 1100;
+      var fade = 1 - t;
+      // Fading golden ring where the stone opened
+      ctx.strokeStyle = "rgba(250,204,21," + (fade * 0.8) + ")";
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(v.x, v.y - 4, 16 + t * 40, 0, 7); ctx.stroke();
+      for (var li = 0; li < 16; li++) {
+        var ang = li / 16 * Math.PI * 2 + hash2(li, v.x) * 0.7;
+        var dist = 8 + t * (46 + hash2(li, v.y) * 30);
+        var lx = v.x + Math.cos(ang) * dist;
+        var ly = v.y - 6 + Math.sin(ang) * dist * 0.72 - t * 26;
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(ang + t * 2.4);
+        ctx.fillStyle = li % 3 === 0
+          ? "rgba(250,204,21," + fade + ")"
+          : "rgba(74,222,128," + fade + ")";
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 8 - t * 3, 4 - t * 1.5, 0, 0, 7);
+        ctx.fill();
+        ctx.restore();
+      }
+    });
+    // Family members wait beside their own stone, waving, on the
+    // approach side of the closed gate.
+    stones.forEach(function (s, i) {
+      if (s.state === "done") return;
+      var name = recipientOf(i);
+      if (name === "Sari") return;
+      drawGreeter(ctx, name, s.gx, s.gy, now, i);
+    });
+    // Footstep dust
+    dust = dust.filter(function (d) { return d.life > 0; });
+    dust.forEach(function (d) {
+      d.life -= 0.03; d.r += 0.35; d.y -= 0.4;
+      ctx.fillStyle = "rgba(214,199,168," + Math.max(0, d.life * 0.5) + ")";
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 7); ctx.fill();
+    });
+    drawPlayer(ctx, now);
+    // Floating bonus text
+    floaters = floaters.filter(function (f) { return f.life > 0; });
+    floaters.forEach(function (f) {
+      f.life -= 0.016; f.y -= 0.9;
+      ctx.font = "1000 24px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.lineWidth = 5; ctx.strokeStyle = "rgba(255,255,255," + Math.max(0, f.life) + ")";
+      ctx.strokeText(f.text, f.x, f.y);
+      ctx.fillStyle = "rgba(180,83,9," + Math.max(0, f.life) + ")";
+      ctx.fillText(f.text, f.x, f.y);
+    });
+    ctx.restore();
+
+  }
+  var lastTime = 0;
+  function frame(now) {
+    var dt = Math.min(0.05, (now - lastTime) / 1000 || 0.016);
+    lastTime = now;
+    updatePlayer(dt);
+    if (objectiveUntil && performance.now() >= objectiveUntil) { objectiveUntil = 0; updateObjective(); }
+    draw(now);
+    requestAnimationFrame(frame);
+  }
+
+  /* ================= Input ================= */
+  var KEYMAP = {
+    arrowup: "up", w: "up", arrowdown: "down", s: "down",
+    arrowleft: "left", a: "left", arrowright: "right", d: "right"
+  };
+  // A long press anywhere in the game selects no text and opens no
+  // phone context menu. Taps and drags are untouched.
+  document.addEventListener("selectstart", function (e) { e.preventDefault(); });
+  document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  document.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) return;
+    var key = e.key.toLowerCase();
+    if (screen === "play" && KEYMAP[key]) {
+      // In play screen A/D walk; decision keys only apply inside the panel.
+      followSariAgain();
+      keys[KEYMAP[key]] = true;
+      e.preventDefault();
+      return;
+    }
+    if (screen !== "event") return;
+    if (key === "1" || key === "2" || key === "3") {
+      var idx = Number(key) - 1;
+      if (!answered) checkEvidence(idx);
+      else if (responseChosen < 0) chooseResponse(idx);
+    } else if (key === "a") decide(false);
+    else if (key === "p") decide(true);
+    else if (key === "enter" && feedbackMode) feedbackPrimary();
+  });
+  document.addEventListener("keyup", function (e) {
+    var dir = KEYMAP[e.key.toLowerCase()];
+    if (dir) keys[dir] = false;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".dpad button"), function (btn) {
+    var dir = btn.getAttribute("data-dir");
+    function press(e) { e.preventDefault(); followSariAgain(); keys[dir] = true; btn.classList.add("held"); }
+    function release(e) { if (e) e.preventDefault(); keys[dir] = false; btn.classList.remove("held"); }
+    btn.addEventListener("pointerdown", press);
+    btn.addEventListener("pointerup", release);
+    btn.addEventListener("pointerleave", release);
+    btn.addEventListener("pointercancel", release);
+    btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  });
+  // Drag the maze map to look around. Dragging does not move Sari,
+  // and neither does a short tap on the screen.
+  canvas.addEventListener("pointerdown", function (e) {
+    if (screen !== "play") return;
+    if (dragState) return;
+    dragState = {
+      id: e.pointerId,
+      startX: e.clientX, startY: e.clientY,
+      camStartX: cam.x, camStartY: cam.y, moved: false
+    };
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!dragState || e.pointerId !== dragState.id || screen !== "play") return;
+    var dx = e.clientX - dragState.startX;
+    var dy = e.clientY - dragState.startY;
+    if (!dragState.moved && Math.hypot(dx, dy) < 6) return;
+    if (!dragState.moved) {
+      dragState.moved = true;
+      camManual = true;
+      canvas.classList.add("dragging");
+      // Stop auto-walking so Sari does not wander off while the map is viewed.
+      pathQueue = []; speedBoost = 1;
+    }
+    e.preventDefault();
+    // The map follows the finger: dragging up reveals the lower part.
+    var goal = clampCam(dragState.camStartX - dx / view.zoom,
+                        dragState.camStartY - dy / view.zoom);
+    camGoal.x = goal.x; camGoal.y = goal.y;
+  });
+  function endDrag(e) {
+    if (!dragState || e.pointerId !== dragState.id) return;
+    dragState = null;
+    canvas.classList.remove("dragging");
+  }
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
+  canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stopVoiceAudio();
+  });
+  window.addEventListener("pagehide", stopVoiceAudio);
+  $("skipBtn").addEventListener("click", goToNextEvent);
+
+  $("soundBtn").addEventListener("click", function () {
+    soundOn = !soundOn;
+    if (!soundOn) stopVoiceAudio();
+    if (soundOn) startMusic();
+    updateMusicLevel();
+    updateSoundButton();
+    clickSound();
+  });
+  $("startBtn").addEventListener("click", startGame);
+  $("againBtn").addEventListener("click", startGame);
+  $("safeBtn").addEventListener("click", function (ev) { decide(false, ev); });
+  $("scamBtn").addEventListener("click", function (ev) { decide(true, ev); });
+  $("nextBtn").addEventListener("click", feedbackPrimary);
+  // A tap on the event panel or the message finishes the typing
+  // instantly. Taps on buttons or audio controls do their own job
+  // without completing it, so the layout never jumps under a finger
+  // that is aiming at a control.
+  $("eventScreen").addEventListener("pointerdown", function (e) {
+    if (e.target.closest("button, audio, a, input, select, textarea")) return;
+    completeTyping();
+  });
+  $("nativeShareBtn").addEventListener("click", shareScoreCard);
+  $("downloadBtn").addEventListener("click", downloadCard);
+  $("copyBtn").addEventListener("click", copyScore);
+
+  /* ================= Test hook =================
+     Only on local files or with an explicit ?test=maze marker.
+     On the published address it does not exist at all. */
+  if (window.location.protocol === "file:" ||
+      /[?&]test=maze(?:&|$)/.test(window.location.search)) window.__familyGuardTest = {
+    state: function () {
+      return {
+        screen: screen, score: score, trust: trust, roundIndex: roundIndex,
+        stonesDone: stonesDone, correctCount: correctCount, evidenceTotal: evidenceTotal,
+        decisionAttempts: decisionAttempts, responseAttempts: responseAttempts,
+        feedbackMode: feedbackMode, checkedCount: checkedCount, vanishing: vanishing.length, roundZero: roundZero,
+        typingShown: Math.floor(typingShown), typingTotal: typingTotal,
+        typingDone: typingShown >= typingTotal,
+        player: { x: player.x, y: player.y },
+        cam: { x: cam.x, y: cam.y }, camManual: camManual,
+        camGoal: { x: camGoal.x, y: camGoal.y },
+        world: { w: WORLD_W, h: WORLD_H },
+        view: { w: view.w, h: view.h, zoom: view.zoom }
+      };
+    },
+    stones: function () {
+      return stones.map(function (s, i) {
+        return { i: i, tx: s.tx, ty: s.ty, x: s.x, y: s.y, state: s.state, result: s.result, approach: s.approach, exit: s.exit, gx: s.gx, gy: s.gy };
+      });
+    },
+    maze: function () {
+      return {
+        cols: COLS, rows: ROWS, grid: grid,
+        start: { x: startTile.x, y: startTile.y },
+        goal: { x: goalTile.x, y: goalTile.y }
+      };
+    },
+    current: function () {
+      var r = currentRound();
+      return { roundIndex: roundIndex, isScam: r.isScam, correctResponse: r.correctResponse, phaseKey: r.phaseKey };
+    },
+    walkToNext: function () {
+      speedBoost = 7;
+      var target = objectiveTarget();
+      walkToTile(Math.floor(target.x / TILE), Math.floor(target.y / TILE));
+      if (stonesDone >= TOTAL_ROUNDS) pathQueue.push({ x: target.x, y: target.y });
+    },
+    deadEnds: function () {
+      return deadEnds.map(function (d) {
+        return { tx: d.tx, ty: d.ty, x: d.x, y: d.y, branch: d.branch, lantern: d.lantern };
+      });
+    },
+    teleportToDeadEnd: function (i) {
+      var d = deadEnds[i || 0];
+      player.x = d.x; player.y = d.y; player.vx = 0; player.vy = 0; pathQueue = [];
+      cam.x = player.x; cam.y = player.y;
+    },
+    music: function () {
+      return { started: musicStarted, soundOn: soundOn,
+        gain: musicGain ? musicGain.gain.value : null,
+        ctxState: audioCtx ? audioCtx.state : null, step: musicStep };
+    },
+    greeters: function () {
+      return stones.map(function (s, i) { return recipientOf(i); });
+    },
+    skipToEvent: function () { goToNextEvent(); },
+    teleportNearStone: function (i) {
+      var s = stones[i];
+      // Approach side of the gate, never beyond a closed stone.
+      player.x = s.approach.x * TILE + TILE / 2;
+      player.y = s.approach.y * TILE + TILE / 2;
+      player.vx = 0; player.vy = 0; pathQueue = [];
+      cam.x = player.x; cam.y = player.y;
+    },
+    teleportNearNext: function () {
+      this.teleportNearStone(Math.min(roundIndex, TOTAL_ROUNDS - 1));
+    }
+  };
+
+  /* ================= Boot ================= */
+  // Real desktop only (fine mouse pointer, no touch at all): hide the
+  // direction pad and show keyboard guidance. Touch screens of any
+  // width, including Chrome desktop mode on a phone, keep the pad.
+  if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      !(navigator.maxTouchPoints > 0)) {
+    document.body.classList.add("no-touch-desktop");
+  }
+  buildMaze();
+  prerender();
+  resize();
+  order = buildOrder();
+  resetRun();
+  renderStaticTexts();
+  updateSoundButton();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
