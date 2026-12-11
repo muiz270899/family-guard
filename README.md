@@ -6,7 +6,7 @@ Play it here: https://muiz270899.github.io/family-guard/
 
 ## What is this?
 
-A full-screen maze game. Guide Sari through a longer hedge maze from the START gate to the destination house. Tempting side paths look like shortcuts but end in dead ends, so a wrong turning only costs the walk back, never points or trust, through morning, afternoon, and lamplit night: fifteen numbered question stones wait along the path, and touching each one opens a message, call, voice note, or video call that the family has received that day. From morning to night, fifteen messages, calls, voice notes, and links arrive on the family's phones: a clinic reminder, a package notice with an attached file, a payment code, a billing notice, a phone call asking for a code, a voice message from a new number, a video call, a family message, and an investment offer.
+A full-screen maze game. Guide Sari through a longer hedge maze from the START gate to the destination house. Tempting side paths look like shortcuts but end in dead ends, so a wrong turning only costs the walk back, never points or trust, through morning, afternoon, and lamplit night: fifteen question stones wait along the path, and touching each one opens a message, call, voice note, or video call that the family has received that day. From morning to night, fifteen messages, calls, voice notes, and links arrive on the family's phones: a clinic reminder, a package notice with an attached file, a payment code, a billing notice, a phone call asking for a code, a voice message from a new number, a video call, a family message, and an investment offer.
 
 Some are genuine. Some are scams, including AI voice cloning and an AI deepfake video call. Your job is to protect the family:
 
@@ -22,8 +22,8 @@ Scoring: points are paid only when both the decision and the response are right 
 - English only
 - Large text and large tap targets, designed to be friendly for elderly players
 - Works on phone and desktop browsers, keyboard support on desktop
-- Gentle original background music generated with WebAudio (no audio files), starting after you begin, ducking during question panels, with one speaker button muting music and sound together; reduced-motion respected
-- Longer maze variant: 25 x 61 tiles with many long dead-end trap routes and a START gate
+- Gentle original background music generated live with WebAudio, starting after you begin, ducking during question panels, with one speaker button muting music and sound together; reduced-motion respected
+- Longer maze: 25 x 61 tiles with many long dead-end trap routes and a START gate
 - One HTML game file with no build step and no tracking; local assets in this repository are the two voice-note MP3 files under `assets/`, the favicon and app icons, the web app manifest, the Open Graph images, and the result-tier share pages under `share/`
 - Safe simulation: every message, number, link, and code in the game is fictional and nothing is clickable out to a real scam
 
