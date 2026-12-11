@@ -1939,6 +1939,15 @@
     //    (1,51), which is (1,50).
     grid[46][1] = 0;
     grid[50][1] = 0;
+    // 6. Close the exact red-circled path tile on the bottom row
+    //    left of the destination house (18,59) with exactly one
+    //    grass/hedge tile on that tile itself. Screenshot
+    //    alignment: Tika's stone 14 is (14,45) and the house is
+    //    (23,59); the red circle is four tiles right of stone 14's
+    //    column and fourteen rows below it, on the beige bottom
+    //    row. That is (18,59). The house stays reachable from
+    //    above through (19,58) and (19,59).
+    grid[59][18] = 1;
   }
   // Trap routes, the maze way: this is a tree maze, so every side
   // branch off the single true route is a convincing path that ends
