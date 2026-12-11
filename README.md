@@ -2,7 +2,7 @@
 
 **AI Scam Detection Game** — built for poidh bounty [base/1586](https://poidh.xyz/base/bounty/1586), "Build the best AI scam detection game".
 
-Play it here: https://muiz270899.github.io/family-guard-jebakan/
+Play it here: https://muiz270899.github.io/family-guard/
 
 ## What is this?
 
