@@ -1931,6 +1931,14 @@
     //    one row above it, on the hedge between path (7,3) above
     //    and path (7,5) below. That is (7,4).
     grid[4][7] = 0;
+    // 5. Open the two exact red-circled hedge tiles on the left
+    //    edge below Rama's stone 13 at (1,44): the first circle is
+    //    two rows below that stone, between path (1,45) above and
+    //    path (1,47) below, which is (1,46); the second circle is
+    //    directly below the lantern dead end (1,49), above path
+    //    (1,51), which is (1,50).
+    grid[46][1] = 0;
+    grid[50][1] = 0;
   }
   // Trap routes, the maze way: this is a tree maze, so every side
   // branch off the single true route is a convincing path that ends
