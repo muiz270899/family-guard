@@ -2586,8 +2586,12 @@
     // rebuilt player starts paused at 0:00.
     var audioState = (preserveAudio && oldAudio)
       ? { t: oldAudio.currentTime, playing: !oldAudio.paused } : null;
-    if (oldAudio && !preserveAudio) {
-      try { oldAudio.pause(); oldAudio.currentTime = 0; } catch (e) {}
+    if (oldAudio) {
+      // Always silence the old element before the panel is rebuilt.
+      // A removed audio element can keep playing on some phones, so
+      // leaving it unpaused while preserving playback let the voice
+      // note carry on after its stone had opened.
+      try { oldAudio.pause(); if (!preserveAudio) oldAudio.currentTime = 0; } catch (e) {}
     }
     $("phaseLabel").textContent = PHASES[r.phaseKey][lang] + " • " + u.round + " " + (roundIndex + 1) + " / " + TOTAL_ROUNDS;
     var face = $("senderFace");
