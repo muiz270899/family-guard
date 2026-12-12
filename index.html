@@ -2500,7 +2500,7 @@
       }
       typingShown = Math.min(typingTotal, target);
       applyTyping(layout);
-      if (typingShown >= typingTotal) stopTypingTimer();
+      if (typingShown >= typingTotal) { stopTypingTimer(); $("chatArea").style.minHeight = ""; }
     }, 40);
   }
   function setupTyping() {
@@ -2513,7 +2513,12 @@
         return Array.from(seg.node.nodeValue);
       });
       typingTotal = typingFulls.reduce(function (sum, full) { return sum + full.length; }, 0);
-      typingShown = typingTotal; // full message at once: typing growth must never move buttons under a finger
+      // Muiz's typing interaction: the sender's message types letter by
+      // letter. Reserve the full chat height first so the growing text
+      // never moves the evidence or decision buttons under a finger.
+      var area = $("chatArea");
+      area.style.minHeight = area.offsetHeight + "px";
+      typingShown = reducedMotion ? typingTotal : 0;
       typingPauseUntil = 0;
     }
     applyTyping(typingLayout());
@@ -2524,6 +2529,7 @@
     if (typingShown >= typingTotal) return;
     typingShown = typingTotal;
     stopTypingTimer();
+    $("chatArea").style.minHeight = "";
     if (screen === "event") applyTyping(typingLayout());
   }
   function stopVoiceAudio() {
